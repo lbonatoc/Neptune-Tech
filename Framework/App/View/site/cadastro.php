@@ -1,5 +1,5 @@
-<div class="card shadow p-4" style="width: 100%; max-width: 480px;">
-    <h3 class="mb-4 text-center text-primary">Cadastro de Usuário</h3>
+<main class=" container-fluid px-4 py-4" >
+    <h3 class="mb-4 text-center ">Cadastro de Usuário</h3>
 
     <form id="formCadastro">
       <div class="mb-3">
@@ -53,11 +53,11 @@
       </div>
 
       <div class="d-grid mb-3">
-        <button type="submit" class="btn btn-primary">Cadastrar</button>
+        <button type="submit" class="btn" style="background-color:lightgray;">Cadastrar</button>
       </div>
 
       <div class="text-center">
-        <small>Já tem uma conta? <a href="index">Faça login</a></small>
+        <small>Já tem uma conta? <a href="/">Faça login</a></small>
       </div>
     </form>
-  </div>
+</main>
