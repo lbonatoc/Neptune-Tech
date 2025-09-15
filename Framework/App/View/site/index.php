@@ -44,7 +44,7 @@
                   </form>
                 </div>
                 <div class="card-footer text-center py-3">
-                  <div class="small"><a href="register.html">Não possue conta? Cadastre-se!</a></div>
+                  <div class="small"><a href="register.html">Não possui conta? Cadastre-se!</a></div>
                 </div>
               </div>
             </div>
