@@ -1,19 +1,19 @@
 <!-- Conteúdo principal -->
-<main class="flex-grow-1">
-  <div class="card p-4 m-4">
-    <h2 class="mb-4">Bem-vindo ao Neptune Guard</h2>
-    <p class="lead">
+<main >
+  <div class="container-fluid px-4 py-4">
+    <h1 class="mt-4">Bem-vindo ao Neptune Guard</h2>
+    <p class="breadcrumb mb-4">
       Nosso sistema foi desenvolvido para oferecer um canal seguro e eficiente para denúncias relacionadas
       ao ambiente marítimo.
     </p>
-    <p>Através do Neptune Guard, qualquer cidadão pode:</p>
-    <ul>
-      <li>📣 Registrar novas denúncias relacionadas a crimes marítimos, pesca ilegal, poluição ou embarcações
+    <p class="breadcrumb mb-4">Através do Neptune Guard, qualquer cidadão pode:</p>
+    <ul style="list-style-type:none">
+      <li >📣 Registrar novas denúncias relacionadas a crimes marítimos, pesca ilegal, poluição ou embarcações
         suspeitas;</li>
-      <li>📋 Acompanhar o status das suas denúncias em tempo real;</li>
-      <li>🔒 Garantir anonimato e segurança em todo o processo;</li>
-      <li>⚓ Contribuir com a proteção do nosso ecossistema marinho.</li>
+      <li >📋 Acompanhar o status das suas denúncias em tempo real;</li>
+      <li >🔒 Garantir anonimato e segurança em todo o processo;</li>
+      <li >⚓ Contribuir com a proteção do nosso ecossistema marinho.</li>
     </ul>
-    <p>Use a barra lateral para navegar pelas funcionalidades do sistema.</p>
+    <p class="breadcrumb mb-4">Use a barra lateral para navegar pelas funcionalidades do sistema.</p>
   </div>
 </main>
