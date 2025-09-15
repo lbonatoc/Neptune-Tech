@@ -1,0 +1,24 @@
+body {
+  background: linear-gradient(135deg, #dbeafe, #f0f9ff) !important;
+}
+
+.card {
+  border-radius: 1rem !important;
+  border: none !important;
+}
+
+h2 {
+  font-weight: 700 !important;
+}
+
+.is-valid {
+  border-color: #198754 !important;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}
