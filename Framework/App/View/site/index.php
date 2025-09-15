@@ -24,13 +24,13 @@
                       <label class="form-check-label" for="inputRememberPassword">Lembre-me</label>
                     </div>
                     <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
-                      <a class="small" href="password.html">Esqueceu a senha?</a>
+                      <a class="small" href="recuperar_senha">Esqueceu a senha?</a>
                       <a class="btn btn-primary" href="pagina_inicial">Login</a>
                     </div>
                   </form>
                 </div>
                 <div class="card-footer text-center py-3">
-                  <div class="small"><a href="register.html">Não possui conta? Cadastre-se!</a></div>
+                  <div class="small"><a href="cadastro">Não possui conta? Cadastre-se!</a></div>
                 </div>
               </div>
             </div>
