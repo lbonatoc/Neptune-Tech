@@ -1,23 +1,26 @@
-document.getElementById('btn-entrar').addEventListener('click', function () {
-  const form = document.getElementById('login-form');
+/*!
+    * Start Bootstrap - SB Admin v7.0.7 (https://startbootstrap.com/template/sb-admin)
+    * Copyright 2013-2023 Start Bootstrap
+    * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE)
+    */
+    // 
+// Scripts
+// 
 
-  if (form.checkValidity()) {
-    // Validação OK -> Redireciona
-    window.location.href = '/pagina_inicial';
-  } else {
-    // Força exibição dos avisos de validação
-    form.reportValidity();
-  }
-});
+window.addEventListener('DOMContentLoaded', event => {
 
-document.getElementById("formRecuperarSenha").addEventListener("submit", function (e) {
-  e.preventDefault();
-  const email = document.getElementById("emailRecuperar").value.trim();
+    // Toggle the side navigation
+    const sidebarToggle = document.body.querySelector('#sidebarToggle');
+    if (sidebarToggle) {
+        // Uncomment Below to persist sidebar toggle between refreshes
+        // if (localStorage.getItem('sb|sidebar-toggle') === 'true') {
+        //     document.body.classList.toggle('sb-sidenav-toggled');
+        // }
+        sidebarToggle.addEventListener('click', event => {
+            event.preventDefault();
+            document.body.classList.toggle('sb-sidenav-toggled');
+            localStorage.setItem('sb|sidebar-toggle', document.body.classList.contains('sb-sidenav-toggled'));
+        });
+    }
 
-  alert("Se o e-mail informado estiver cadastrado, você receberá um link de recuperação.");
-  const link = "Recuperar-senha.html?email=" + encodeURIComponent(email);
-  console.log("Link de recuperação (simulado):", link);
-
-  // Simula redirecionamento para teste imediato (opcional)
-  window.location.href = "Recuperar_senha.html";
 });
