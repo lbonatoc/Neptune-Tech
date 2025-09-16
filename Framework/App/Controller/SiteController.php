@@ -12,8 +12,8 @@ class SiteController extends Action
 
     public function index()
     {
-
-        $this->render('index', 'site');
+        
+        $this->render('index', '');
     }
 
     public function paginaInicial()

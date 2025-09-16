@@ -1,4 +1,19 @@
-<body class="bg-primary">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <title>Dashboard - SB Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+  <link href="<?= $_ENV['BASE_URL']; ?>/resources/site/css/styles.css" rel="stylesheet" />
+  <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="sb-nav-fixed">
   <div id="layoutAuthentication">
     <div id="layoutAuthentication_content">
       <main>
@@ -25,7 +40,7 @@
                     </div>
                     <div class="d-flex align-items-center justify-content-between mt-4 mb-0">
                       <a class="small" href="recuperar_senha">Esqueceu a senha?</a>
-                      <a class="btn btn-primary" href="pagina_inicial">Login</a>
+                      <a class="btn" style="background-color:lightgray;" href="pagina_inicial">Login</a>
                     </div>
                   </form>
                 </div>
@@ -38,3 +53,25 @@
         </div>
       </main>
     </div>
+    <footer class="py-4 bg-light mt-auto">
+      <div class="container-fluid px-4">
+        <div class="d-flex align-items-center justify-content-between small">
+          <div class="text-muted">Copyright &copy; Neptune Tech 2023</div>
+          <div>
+            <a href="#">Politica de Privacidade</a>
+            &middot;
+            <a href="#">Termos &amp; Condições</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/bootstrap.min.js" crossorigin="anonymous"></script>
+<script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/scripts.js"></script>
+
+
+</body>
+
+</html>
