@@ -1,10 +1,9 @@
 <!-- Header -->
 
 <!-- Conteúdo principal -->
-<main class="flex-grow-1">
-    <div class="card p-4 m-4">
-        <h2 class="mb-4">Nova Denúncia</h2>
-
+<main class="container-fluid px-4 py-4"> 
+    <h2 class="mb-4">Nova Denúncia</h2>
+    <div class="card shadow-sm p-4">   
         <form>
             <div class="mb-3">
                 <label for="tipo" class="form-label">Tipo de Denúncia</label>
