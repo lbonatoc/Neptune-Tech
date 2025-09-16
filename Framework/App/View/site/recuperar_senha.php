@@ -1,5 +1,5 @@
-<div class="card p-4 shadow" style="max-width: 480px; width: 100%;">
-    <h3 class="mb-4 text-center text-primary">Redefinir Senha</h3>
+<main class="container-fluid px-4 py-4" >
+    <h3 class="mb-4 text-center">Redefinição de Senha</h3>
 
     <form id="formRedefinirSenha">
       <div class="mb-3">
@@ -20,10 +20,10 @@
       </div>
 
       <div class="d-grid">
-        <button type="submit" class="btn btn-primary">Redefinir Senha</button>
+        <button type="submit" class="btn" style="background-color: lightgray;">Redefinir Senha</button>
       </div>
     </form>
     <div id="alertSucesso" class="alert alert-success mt-3 d-none text-center" role="alert">
       Senha redefinida com sucesso! Redirecionando para login...
     </div>
-  </div>
+</main>
