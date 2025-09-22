@@ -25,7 +25,7 @@ class SiteController extends Action
     public function cadastro()
     {
        
-        $this->render('cadastro', 'site');
+        $this->render('cadastro', '');
     }
 
     public function recuperarSenha()
