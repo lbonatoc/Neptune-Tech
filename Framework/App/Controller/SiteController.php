@@ -31,9 +31,9 @@ class SiteController extends Action
     public function recuperarSenha()
     {
         
-        $this->render('recuperar_senha', 'site');
+        $this->render('recuperar_senha', '');
     }
-
+    
     public function denunciasUser()
     {
         
