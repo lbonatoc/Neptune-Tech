@@ -17,45 +17,45 @@
   <main class=" container-fluid px-4 py-4">
     <h3 class="mb-4 text-center ">Cadastro de Usuário</h3>
 
-    <form id="formCadastro">
+    <form action="/cadastro/usuario" method="POST" id="formCadastro">
       <div class="mb-3">
-        <label for="cpfCnpj" class="form-label">CPF ou CNPJ</label>
+        <label for="USERCPF" class="form-label">CPF</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-          <input type="text" class="form-control" id="cpfCnpj" required />
+          <input type="text" class="form-control" name="USERCPF" id="USERCPF" required />
         </div>
         <div id="tipoDocumento" class="form-text text-muted mt-1"></div>
         <div id="feedbackCpfCnpj" class="form-text text-danger d-none">Documento inválido</div>
       </div>
 
       <div class="mb-3">
-        <label for="nome" class="form-label">Nome ou Razão Social</label>
-        <input type="text" class="form-control" id="nome" placeholder="Roberto" required />
+        <label for="USERNAME" class="form-label">Nome ou Razão Social</label>
+        <input type="text" class="form-control" name="USERNAME" id="USERNAME"  placeholder="Roberto" required />
       </div>
 
       <div class="mb-3">
-        <label for="email" class="form-label">E-mail</label>
+        <label for="USERMAIL" class="form-label">E-mail</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-          <input type="email" class="form-control" id="email" required />
+          <input type="email" class="form-control" name="USERNAME" id="USERMAIL" required />
         </div>
         <div id="feedbackEmail" class="form-text text-danger d-none">E-mail inválido</div>
       </div>
 
       <div class="mb-3">
-        <label for="telefone" class="form-label">Telefone</label>
+        <label for="USERTEL" class="form-label">Telefone</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-          <input type="tel" class="form-control" id="telefone" placeholder="(XX) XXXX-XXXX" required />
+          <input type="tel" class="form-control" name="USERTEL" id="USERTEL" placeholder="(XX) XXXX-XXXX" required />
         </div>
         <div id="feedbackTelefone" class="form-text text-danger d-none">Telefone inválido</div>
       </div>
 
       <div class="mb-3">
-        <label for="senha" class="form-label">Senha</label>
+        <label for="USERPASSWORD" class="form-label">Senha</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-lock"></i></span>
-          <input type="password" class="form-control" id="senha" required />
+          <input type="password" class="form-control" name="USERPASSWORD" id="USERPASSWORD" required />
         </div>
       </div>
 
