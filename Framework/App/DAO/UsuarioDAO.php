@@ -32,6 +32,9 @@ class UsuarioDAO extends DAO
             $stmt->bindParam(':tel', $tel);
 
             $stmt->execute();
+            
+            header('Location: /');  // Aqui ele funciona
+
         } catch (\PDOException $ex) {
             header('Location: /error100');
             die();
@@ -40,9 +43,70 @@ class UsuarioDAO extends DAO
 
     public function excluir($obj) {}
 
-    public function alterar($obj) {}
+    public function alterar($obj) {
+        try{
+            $sql = "UPDATE";
 
-    public function buscarPorId($obj) {}
 
-    public function listar() {}
+        } catch(\PDOException $ex) {
+            header('Location: /error101');
+            die();
+        }
+
+    }
+
+    public function buscarPorId($id) {
+       try{
+            $sql = "SELECT * FROM USUARIO WHERE USERID=:id";
+            $stmt = $this->getConn()->prepare($sql);
+            $stmt->bindParam(':id', $id);
+            $stmt->execute();
+            $result = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if($result > 0) {
+                $user = new UsuarioModel();
+                $user->__set('CADID', $result['USERID']);
+                $user->__set('CADID', $result['USERMAIL']);
+                $user->__set('CADID', $result['USERCPF']);
+                $user->__set('CADID', $result['USERPASSWORD']);
+                $user->__set('CADID', $result['USERTEL']);
+
+                return $user;
+            } else {
+                return null;
+            }
+
+        } catch(\PDOException $ex) {
+            header('Location: /error101');
+            die();
+        }
+    }
+
+    public function listar() {
+        try {
+            $listaUsuarios = array();
+            $sql = "SELECT * FROM USUARIO ORDER BY USERID ASC";
+
+            $stmt = $this->getConn()->prepare($sql);
+            $stmt->execute();
+
+            $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            foreach($resultado as $linha ) {
+                $user = new UsuarioModel();
+                $user->__set('USERID', $linha['USERID']);
+                $user->__set('USERNAME', $linha['USERNAME']);
+                $user->__set('USERMAIL', $linha['USERMAIL']);
+                $user->__set('USERCPF', $linha['USERCPF']);
+                $user->__set('USERPASSWORD', $linha['USERPASSWORD']);
+                $user->__set('USERTEL', $linha['USERTEL']);
+
+                array_push($listaUsuarios, $user);
+            }
+
+            return $listaUsuarios;
+        }catch (\PDOException $ex) {
+            header('Location: /error103');
+            die();
+        }
+
+    }
 }

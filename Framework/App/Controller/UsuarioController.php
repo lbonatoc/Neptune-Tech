@@ -26,7 +26,38 @@ class UsuarioController extends Action {
         $USUARIO->__set('USERTEL', $_POST['USERTEL']);
 
         $USUARIODAO->inserir($USUARIO);
+        // header('Location: /');  // <- Por que aqui ele não redireciona ?? 
+    }
 
+    public function listarUsuarios() {
+        
+        $title = "Listagem de Usuários";
+        $this->getView()->title = $title;
+
+        // $usuarios;  // Diz que é uma variavel indefinida
+        $UsuarioDAO = new UsuarioDAO();
+        $usuarios = $UsuarioDAO->listar();
+        // Porque ele não carrega na View ? Qual é a view que eu tenho que carregar ? 
+        $this->getView()->listar_usuarios = $usuarios;
+        $this->render('../site/listar_usuarios', 'site');
+
+    }
+
+    public function editar() {
+        $usuario = new UsuarioModel();
+        $usuarioDAO = new UsuarioDAO();
+
+        if(isset($_GET['id'])){
+            $usuario = $usuarioDAO->buscarPorId($_GET['id']);
+            $this->getView()->usuario = $usuario;
+        } else {
+            $this->getView()->usuario = '';
+        }
+
+        $title = "Editar Usuario";
+
+        $this->getView()->title = $title;
+        $this->render('../site/editar_usuario', 'site');
     }
 
     public function validaAutenticacao()
