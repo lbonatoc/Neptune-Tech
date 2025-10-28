@@ -10,7 +10,6 @@ class Route extends Boostrap
 
     public function initRoutes()
     {
-
         //Não excluir a Rota abaixo
         $routes['error-404'] = array(
             'route' => '/error404',
@@ -22,7 +21,6 @@ class Route extends Boostrap
         $routeManager = RouteManager::getInstance();
         $dbRoutes = $routeManager->getAllRoutes();
 
-        
         foreach ($dbRoutes as $dbRoute) {
             $routes[$dbRoute['nome_rota']] = array(
                 'route' => '/' . $dbRoute['slug'],
@@ -32,9 +30,6 @@ class Route extends Boostrap
                 'pattern' => $dbRoute['pattern'] ?? null
             );
         }
-
-        
-        
 
         $this->setRoutes($routes);
     }
