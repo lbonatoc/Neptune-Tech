@@ -37,7 +37,7 @@
         <label for="USERMAIL" class="form-label">E-mail</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-          <input type="email" class="form-control" name="USERNAME" id="USERMAIL" required />
+          <input type="email" class="form-control" name="USERMAIL" id="USERMAIL" required />
         </div>
         <div id="feedbackEmail" class="form-text text-danger d-none">E-mail inválido</div>
       </div>
