@@ -1,4 +1,4 @@
-<form action="/editar_usuario/" method="POST" id="formEditarUsuario">
+<form action="/alterar_usuario" method="POST" id="formEditarUsuario">
       <div class="mb-3">
         <label for="USERCPF" class="form-label">CPF</label>
         <div class="input-group">
@@ -46,7 +46,7 @@
 
     
       <div class="d-grid mb-3">
-        <button type="submit" class="btn" style="background-color:lightgray;">Cadastrar</button>
+        <button type="submit" class="btn" style="background-color:lightgray;">Atualizar Usuário</button>
       </div>
 
     </form>

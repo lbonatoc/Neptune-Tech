@@ -43,6 +43,7 @@ class UsuarioController extends Action {
 
     }
 
+    // Carrega o usuário na página de editar, não atualiza no banco
     public function editar() {
         $usuario = new UsuarioModel();
         $usuarioDAO = new UsuarioDAO();
@@ -58,6 +59,24 @@ class UsuarioController extends Action {
 
         $this->getView()->title = $title;
         $this->render('../site/editar_usuario', 'site');
+    }
+
+    // Atualiza de fato os usuários para o banco 
+    public function atualizarUsuario() {
+        $user = new UsuarioModel();
+        $userDAO = new UsuarioDAO();
+
+        $user->__set("USERID", $_POST['USERID']);
+        $user->__set("USERNAME", $_POST['USERNAME']);
+        $user->__set("USERMAIL", $_POST['USERMAIL']);
+        $user->__set("USERCPF", $_POST['USERCPF']);
+        $user->__set("USERPASSWORD", $_POST['USERPASSWORD']);
+        $user->__set("USERTEL", $_POST['USERTEL']);
+
+        $userDAO->alterar($user);
+
+        header('Location:  /listar_usuarios');
+
     }
 
     public function validaAutenticacao()

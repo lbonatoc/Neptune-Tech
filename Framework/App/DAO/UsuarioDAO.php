@@ -32,7 +32,7 @@ class UsuarioDAO extends DAO
             $stmt->bindParam(':tel', $tel);
 
             $stmt->execute();
-            
+
             header('Location: /');  // Aqui ele funciona
 
         } catch (\PDOException $ex) {
@@ -43,29 +43,49 @@ class UsuarioDAO extends DAO
 
     public function excluir($obj) {}
 
-    public function alterar($obj) {
-        try{
-            $sql = "UPDATE";
+    public function alterar($obj)
+    {
+        try {
+            $sql = "UPDATE USUARIO 
+           SET 
+           USERID=:id,
+           USERNAME=:name,
+           USERMAIL=:mail,
+           USERCPF=:cpf
+           USERPASSWORD=:pswr
+           USERTEL=:tel
+           WHERE USERID=:id
+           ";
 
+            $stmt = $this->getConn()->prepare($sql);
 
-        } catch(\PDOException $ex) {
+            $stmt->bindParam(':id', $obj->__get("USERID"));
+            $stmt->bindParam(':name', $obj->__get("USERNAME"));
+            $stmt->bindParam(':mail', $obj->__get("USERMAIL"));
+            $stmt->bindParam(':cpf', $obj->__get("USERCPF"));
+            $stmt->bindParam(':pswr', $obj->__get("USERPASSWORD"));
+            $stmt->bindParam(':tel', $obj->__get("USERTEL"));
+            
+            $stmt->execute();
+
+        } catch (\PDOException $ex) {
             header('Location: /error101');
             die();
         }
-
     }
 
-    public function buscarPorId($id) {
-       try{
+    public function buscarPorId($id)
+    {
+        try {
             $sql = "SELECT * FROM USUARIO WHERE USERID=:id";
             $stmt = $this->getConn()->prepare($sql);
             $stmt->bindParam(':id', $id);
             $stmt->execute();
             $result = $stmt->fetch(\PDO::FETCH_ASSOC);
-            if($result > 0) {
+            if ($result > 0) {
                 $user = new UsuarioModel();
                 $user->__set('USERID', $result['USERID']);
-                $user->__set('USERNAME', $result['USERID']);
+                $user->__set('USERNAME', $result['USERNAME']);
                 $user->__set('USERMAIL', $result['USERMAIL']);
                 $user->__set('USERCPF', $result['USERCPF']);
                 $user->__set('USERPASSWORD', $result['USERPASSWORD']);
@@ -75,14 +95,14 @@ class UsuarioDAO extends DAO
             } else {
                 return null;
             }
-
-        } catch(\PDOException $ex) {
+        } catch (\PDOException $ex) {
             header('Location: /error101');
             die();
         }
     }
 
-    public function listar() {
+    public function listar()
+    {
         try {
             $listaUsuarios = array();
             $sql = "SELECT * FROM USUARIO ORDER BY USERID ASC";
@@ -91,7 +111,7 @@ class UsuarioDAO extends DAO
             $stmt->execute();
 
             $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
-            foreach($resultado as $linha ) {
+            foreach ($resultado as $linha) {
                 $user = new UsuarioModel();
                 $user->__set('USERID', $linha['USERID']);
                 $user->__set('USERNAME', $linha['USERNAME']);
@@ -104,10 +124,9 @@ class UsuarioDAO extends DAO
             }
 
             return $listaUsuarios;
-        }catch (\PDOException $ex) {
+        } catch (\PDOException $ex) {
             header('Location: /error103');
             die();
         }
-
     }
 }
