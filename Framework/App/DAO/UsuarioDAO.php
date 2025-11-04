@@ -64,11 +64,12 @@ class UsuarioDAO extends DAO
             $result = $stmt->fetch(\PDO::FETCH_ASSOC);
             if($result > 0) {
                 $user = new UsuarioModel();
-                $user->__set('CADID', $result['USERID']);
-                $user->__set('CADID', $result['USERMAIL']);
-                $user->__set('CADID', $result['USERCPF']);
-                $user->__set('CADID', $result['USERPASSWORD']);
-                $user->__set('CADID', $result['USERTEL']);
+                $user->__set('USERID', $result['USERID']);
+                $user->__set('USERNAME', $result['USERID']);
+                $user->__set('USERMAIL', $result['USERMAIL']);
+                $user->__set('USERCPF', $result['USERCPF']);
+                $user->__set('USERPASSWORD', $result['USERPASSWORD']);
+                $user->__set('USERTEL', $result['USERTEL']);
 
                 return $user;
             } else {
