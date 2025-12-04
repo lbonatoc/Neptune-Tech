@@ -79,6 +79,16 @@ class UsuarioController extends Action {
 
     }
 
+    public function excluirUsuario() {
+
+        $UsuarioDAO = new UsuarioDAO();
+
+        if(isset($_GET['id'])) {
+            $UsuarioDAO->excluir($_GET['id']);
+            header('Location: /listar_usuarios');
+        }
+    }
+
     public function validaAutenticacao()
     {
         

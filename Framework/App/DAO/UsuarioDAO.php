@@ -41,7 +41,21 @@ class UsuarioDAO extends DAO
         }
     }
 
-    public function excluir($obj) {}
+    // Não passamos o objeto em excluir, apenas o ID do objeto referente que queremos excluir
+    public function excluir($id) {
+
+        try {
+            $sql = "DELETE FROM Usuario WHERE USERID=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindParam(':id', $id);
+            $stmt->execute();
+
+        } catch (\PDOException $ex) {
+            header('Location: /error502');
+            die();
+        }
+    }
 
     public function alterar($obj)
     {
@@ -51,11 +65,10 @@ class UsuarioDAO extends DAO
            USERID=:id,
            USERNAME=:name,
            USERMAIL=:mail,
-           USERCPF=:cpf
-           USERPASSWORD=:pswr
+           USERCPF=:cpf,
+           USERPASSWORD=:pswr,
            USERTEL=:tel
-           WHERE USERID=:id
-           ";
+           WHERE USERID=:id";
 
             $stmt = $this->getConn()->prepare($sql);
 

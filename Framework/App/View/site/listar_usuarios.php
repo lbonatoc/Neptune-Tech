@@ -20,7 +20,7 @@
                 <td><?php echo $user->__get('USERMAIL'); ?></td> 
                 <td><?php echo $user->__get('USERPASSWORD'); ?></td> 
                 <td><?php echo $user->__get('USERTEL'); ?></td> 
-                <td><a href="editar_usuario?id=<?php echo $user->__get('USERID') ;?>">Editar</a> / <a>Excluir</a></td> 
+                <td><a href="editar_usuario?id=<?php echo $user->__get('USERID') ;?>">Editar</a> / <a href="usuario/excluir?id=<?php echo $user->__get('USERID') ;?>">Excluir</a></td> 
             </tr>
             <?php } ?>
         </tbody>
