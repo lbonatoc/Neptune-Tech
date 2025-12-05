@@ -8,7 +8,7 @@ use App\DAO\UsuarioDAO;
 
 class UsuarioController extends Action {
 
-    public function inserir() {
+    public function inserirUsuario() {
         $USUARIO = new UsuarioModel();
         $USUARIODAO = new UsuarioDAO();
 
@@ -44,7 +44,7 @@ class UsuarioController extends Action {
     }
 
     // Carrega o usuário na página de editar, não atualiza no banco
-    public function editar() {
+    public function editarUsuario() {
         $usuario = new UsuarioModel();
         $usuarioDAO = new UsuarioDAO();
 

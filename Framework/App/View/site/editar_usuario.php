@@ -1,4 +1,4 @@
-<form action="/alterar_usuario" method="POST" id="formEditarUsuario">
+<form action="/usuario/atualizar" method="POST" id="formEditarUsuario">
       <div class="mb-3">
         <label for="USERCPF" class="form-label">CPF</label>
         <div class="input-group">
