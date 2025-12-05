@@ -4,12 +4,14 @@
 
     class UsuarioModel {
 
-        private $USERID;
-        private $USERNAME;
-        private $USERMAIL;
-        private $USERCPF;
-        private $USERPASSWORD;
-        private $USERTEL;
+        private $userId;
+        private $userName;
+        private $email;
+        private $cpf;
+        private $senha;
+        private $telefone;
+        private $dataCriacao;
+        private $moderacaoId;
 
         public function __get($indice) {
             return $this->$indice;

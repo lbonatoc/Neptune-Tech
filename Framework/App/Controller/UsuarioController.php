@@ -12,21 +12,22 @@ class UsuarioController extends Action {
         $USUARIO = new UsuarioModel();
         $USUARIODAO = new UsuarioDAO();
 
-        if(!isset($_POST['USERNAME']) || !isset($_POST['USERMAIL']) 
-            || !isset($_POST['USERCPF']) || !isset($_POST['USERPASSWORD']) || !isset($_POST['USERTEL']) )
+        if(!isset($_POST['userName']) || !isset($_POST['email']) 
+            || !isset($_POST['cpf']) || !isset($_POST['senha']) || !isset($_POST['telefone']) )
         {
             header('Location: \cadastro?status=203');
             die();
         }
 
-        $USUARIO->__set('USERNAME', $_POST['USERNAME']);
-        $USUARIO->__set('USERMAIL', $_POST['USERMAIL']);
-        $USUARIO->__set('USERCPF', $_POST['USERCPF']);
-        $USUARIO->__set('USERPASSWORD', $_POST['USERPASSWORD']);
-        $USUARIO->__set('USERTEL', $_POST['USERTEL']);
+        $USUARIO->__set('userName', $_POST['userName']);
+        $USUARIO->__set('email', $_POST['email']);
+        $USUARIO->__set('cpf', $_POST['cpf']);
+        $USUARIO->__set('senha', $_POST['senha']);
+        $USUARIO->__set('telefone', $_POST['telefone']);
+     
 
         $USUARIODAO->inserir($USUARIO);
-        // header('Location: /');  // <- Por que aqui ele não redireciona ?? 
+    
     }
 
     public function listarUsuarios() {
@@ -34,10 +35,10 @@ class UsuarioController extends Action {
         $title = "Listagem de Usuários";
         $this->getView()->title = $title;
 
-        // $usuarios;  // Diz que é uma variavel indefinida
+        
         $UsuarioDAO = new UsuarioDAO();
         $usuarios = $UsuarioDAO->listar();
-        // Porque ele não carrega na View ? Qual é a view que eu tenho que carregar ? 
+
         $this->getView()->listar_usuarios = $usuarios;
         $this->render('../site/listar_usuarios', 'site');
 
@@ -66,12 +67,12 @@ class UsuarioController extends Action {
         $user = new UsuarioModel();
         $userDAO = new UsuarioDAO();
 
-        $user->__set("USERID", $_POST['USERID']);
-        $user->__set("USERNAME", $_POST['USERNAME']);
-        $user->__set("USERMAIL", $_POST['USERMAIL']);
-        $user->__set("USERCPF", $_POST['USERCPF']);
-        $user->__set("USERPASSWORD", $_POST['USERPASSWORD']);
-        $user->__set("USERTEL", $_POST['USERTEL']);
+        $user->__set("userId", $_POST['userId']);
+        $user->__set("userName", $_POST['userName']);
+        $user->__set("email", $_POST['email']);
+        $user->__set("cpf", $_POST['cpf']);
+        $user->__set("senha", $_POST['senha']);
+        $user->__set("telefone", $_POST['telefone']);
 
         $userDAO->alterar($user);
 
