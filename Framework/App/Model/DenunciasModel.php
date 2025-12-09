@@ -1,7 +1,6 @@
 <?php 
 
     namespace App\Model;
-    use App\Model\UsuarioModel;
 
     class DenunciasModel {
 
