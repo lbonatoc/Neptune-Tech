@@ -7,18 +7,21 @@
         <div class="card p-4 m-4">
             <!-- Tabela de denúncias -->
             <nav class="navbar bg-body-tertiary">
-                <div class="row g-3">
-                    <div class="col-md-6">
+                <div class="d-flex flex-row justify-content-between">
+                    <div class="">
                         <h2 class="mb-2">Minhas Denúncias</h2>
                     </div>
                     <?php if ($_SESSION['moderacaoId'] > 1) { ?>
-                        <div class="col-sm-6 align-self-center">
-                            <form class="container-fluid" action="denuncias/listar" method="POST">
-                                <button class="btn btn-sm btn-outline-primary" type="submit">Denuncias de todos os usuários</button>
+                        <div class="d-flex flex-row justify-content-evenly align-items-center">
+                            <form class="container-fluid" action="/denuncias/listar" method="POST">
+                                <button class="btn btn-sm btn-outline-primary " type="submit">Denuncias de todos os usuários</button>
+                            </form>
+                            <form class="container-fluid" action="/denuncias_user" method="POST">
+                                <button class="btn btn-sm btn-outline-warning p-2" type="submit">Apenas as minhas</button>
                             </form>
                         </div>
                     <?php  } ?>
-                    <div class="col-sm-6">
+                    <div class="ms-3">
                         <form class="d-flex" role="search" action="buscar/filtro" method="POST">
                             <input class="form-control me-2" type="search" placeholder="Busque por id ou texto" aria-label="filtro" />
                             <button class="btn btn-outline-success" type="submit">filtrar</button>
