@@ -52,10 +52,10 @@
                                 <td><?php echo $denuncia->__get('dataDenuncia'); ?></td>
                                 <td><span class="badge bg-warning text-dark"><?php echo $denuncia->__get('status'); ?></span></td>
                                 <td class="text-center">
-                                    <a class="btn btn-sm btn-outline-info me-1" href='detalhes_denuncias?id=<?php echo $denuncia->__get('denunciaId'); ?>'>detalhes<i
+                                    <a class="btn btn-sm btn-outline-info me-1" href='/detalhes_denuncias?id=<?php echo $denuncia->__get('denunciaId'); ?>'>Detalhes<i
                                             class="bi bi-eye"></i></a>
-                                    <a class="btn btn-sm btn-outline-warning" href="editar_denuncia?id=<?php echo $denuncia->__get('denunciaId') ?>">Editar</a>
-                                    <a class="btn btn-sm btn-outline-danger" href="denuncia/excluir?id=<?php echo $denuncia->__get('denunciaId'); ?>">Excluir<i
+                                    <a class="btn btn-sm btn-outline-warning" href="/editar_denuncia?id=<?php echo $denuncia->__get('denunciaId') ?>">Editar</a>
+                                    <a class="btn btn-sm btn-outline-danger" href="/denuncia/excluir?id=<?php echo $denuncia->__get('denunciaId'); ?>">Excluir<i
                                             class="bi bi-trash"></i></a>
                                 </td>
                             </tr>
