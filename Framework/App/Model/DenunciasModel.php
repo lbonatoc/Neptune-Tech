@@ -5,7 +5,7 @@
 
     class DenunciasModel {
 
-        private $denunciaID;
+        private $denunciaId;
         private $dataDenuncia;
         private $tipo;
         private $descricao;
@@ -16,7 +16,11 @@
         
         // Foreign Key
         private $userId;
+        private $idStatus;
 
+        // Chaves não pertencentes a tabela: Join
+        private $userName;
+        private $status;
 
         public function __set($indice, $valor) {
             $this->$indice = $valor;
