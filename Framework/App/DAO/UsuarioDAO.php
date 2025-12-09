@@ -9,6 +9,7 @@ namespace App\DAO;
 
 use App\DAO;
 use App\Model\UsuarioModel;
+use LDAP\Result;
 
 class UsuarioDAO extends DAO
 {
@@ -156,7 +157,7 @@ class UsuarioDAO extends DAO
             $linha = $stmt->fetch(\PDO::FETCH_ASSOC);
 
             if (!$linha) {
-                return null;
+                return false;
             }
 
             $user = new UsuarioModel();
@@ -167,7 +168,7 @@ class UsuarioDAO extends DAO
             $user->__set('senha', $linha['senha']);
             $user->__set('telefone', $linha['telefone']);
             $user->__set('dataCriacao', $linha['dataCriacao']);
-            $user->__set('moderacaoID', $linha['moderacaoID']);
+            $user->__set('moderacaoId', $linha['moderacaoId']);
 
 
             return $user;
