@@ -5,9 +5,10 @@ namespace App\Controller;
 use FW\Controller\Action;
 use App\Model\UsuarioModel;
 use App\DAO\UsuarioDAO;
+use App\Controller\LoginController;
 
 class UsuarioController extends Action {
-
+    
     public function inserirUsuario() {
         $USUARIO = new UsuarioModel();
         $USUARIODAO = new UsuarioDAO();
@@ -31,7 +32,7 @@ class UsuarioController extends Action {
     }
 
     public function listarUsuarios() {
-        
+
         $title = "Listagem de Usuários";
         $this->getView()->title = $title;
 
@@ -92,6 +93,9 @@ class UsuarioController extends Action {
 
     public function validaAutenticacao()
     {
-        
+        if(!isset($_SESSION['userId'])) {
+            header('Location: /');
+            exit;
+        }
     }
 }
