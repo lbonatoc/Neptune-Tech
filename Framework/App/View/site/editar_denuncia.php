@@ -3,26 +3,26 @@
   <main class="flex-grow-1 px-4 py-4">
     <div class="card shadow-sm p-4">
       <h2 class="mb-4">Editar Denúncia</h2>
-      <form id="formEditarDenuncia">
+      <form id="formEditarDenuncia" action="denuncia/atualizar" method="POST">
         <div class="row">
           <div class="col-md-4 mb-3">
-            <label for="idDenuncia" class="form-label">ID</label>
-            <input type="text" class="form-control" id="idDenuncia" readonly>
+            <label for="denunciaId" class="form-label">ID</label>
+            <input type="text" class="form-control" id="denunciaId" name="denunciaId" value="<?php echo $this->getView()->Denuncia->__get("denunciaId"); ?>" readonly>
           </div>
-
           <div class="col-md-4 mb-3">
-            <label for="tipoDenuncia" class="form-label">Tipo</label>
-            <select id="tipoDenuncia" class="form-select" required>
-              <option value="Pesca Ilegal">Pesca Ilegal</option>
-              <option value="Poluição">Poluição</option>
+            <label for="tipo" class="form-label">Tipo</label>
+            <select id="tipo" name="tipo" class="form-select" required>
+              <option selected><?php echo $this->getView()->Denuncia->__get("tipo"); ?></option>
+              <option value="Tráfico Marinho">Tráfico Marinho</option>
+              <option value="Pesca Predatória">Pesca Predatória</option>
+              <option value="Poluição Marinha">Poluição Marinha</option>
               <option value="Embarcação Suspeita">Embarcação Suspeita</option>
-              <option value="Outro">Outro</option>
             </select>
           </div>
 
           <div class="col-md-4 mb-3">
-            <label for="statusDenuncia" class="form-label">Status</label>
-            <input type="text" id="statusDenuncia" class="form-control" readonly>
+            <label for="idStatus" class="form-label">Status</label>
+            <input type="text" id="idStatus" name="idStatus" class="form-control" value="<?php echo $this->getView()->Denuncia->__get("status"); ?>" readonly>
           </div>
         </div>
         <div class="mb-3">
@@ -36,24 +36,33 @@
         <div class="row">
           <div class="col-md-6 mb-3">
             <label for="latitude" class="form-label">Latitude</label>
-            <input type="text" class="form-control" id="latitude" name="latitude" readonly>
+            <input type="text" class="form-control" id="latitude" name="latitude" value="<?php echo $this->getView()->Denuncia->__get("latitude"); ?>">
           </div>
           <div class="col-md-6 mb-3">
             <label for="longitude" class="form-label">Longitude</label>
-            <input type="text" class="form-control" id="longitude" name="longitude" readonly>
+            <input type="text" class="form-control" id="longitude" name="longitude" value="<?php echo $this->getView()->Denuncia->__get("longitude"); ?>">
           </div>
         </div>
         <div class="mb-3">
           <label for="descricao" class="form-label">Descrição</label>
-          <textarea id="descricao" class="form-control" rows="4" required></textarea>
+          <textarea id="descricao" name="descricao" class="form-control" rows="4"><?php echo $this->getView()->Denuncia->__get("descricao"); ?></textarea>
         </div>
-
-        <div class="text-end">
-          <button type="submit" class="btn" style="background-color:lightgray;">
+        <div class="mb-3">
+          <label for="imagem" class="form-label">Anexar Nova Imagem Imagem</label>
+          <input type="file" class="form-control" id="imagem" name="imagem" accept="image/*""/>
+            </div>
+        <div class="d-flex flex-row-reverse justify-content-start">
+          <button type="submit" class="btn btn-primary ms-1">
             <i class="bi bi-save me-1"></i> Salvar
           </button>
+
+          <button id="btnCancelar" class="btn btn-danger ms-1" onclick="cancelar()">
+            <i class="bi bi-save me-1"></i> Cancelar
+          </button>
+
         </div>
       </form>
     </div>
+
   </main>
 </div>

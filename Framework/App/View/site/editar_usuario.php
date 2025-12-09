@@ -1,46 +1,46 @@
 <form action="/usuario/atualizar" method="POST" id="formEditarUsuario">
       <div class="mb-3">
-        <label for="USERCPF" class="form-label">CPF</label>
+        <label for="cpf" class="form-label">CPF</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-          <input type="text" class="form-control" name="USERCPF" id="USERCPF" value="<?php echo $this->getView()->usuario->__get('USERCPF') ;?>" required />
+          <input type="text" class="form-control" name="cpf" id="cpf" value="<?php echo $this->getView()->usuario->__get('cpf') ;?>" required />
         </div>
       </div>
 
       <div class="mb-3">
-        <label for="USERNAME" class="form-label">Nome ou Razão Social</label>
-        <input type="text" class="form-control" name="USERNAME" id="USERNAME"  placeholder="Roberto" value="<?php echo $this->getView()->usuario->__get('USERNAME');?>" required />
+        <label for="userName" class="form-label">Nome ou Razão Social</label>
+        <input type="text" class="form-control" name="userName" id="userName"  placeholder="Roberto" value="<?php echo $this->getView()->usuario->__get('userName');?>" required />
       </div>
 
       <div class="mb-3">
-        <label for="USERMAIL" class="form-label">E-mail</label>
+        <label for="email" class="form-label">E-mail</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-envelope"></i></span>
-          <input type="email" class="form-control" name="USERMAIL" id="USERMAIL" value="<?php echo $this->getView()->usuario->__get('USERMAIL') ;?>" required />
+          <input type="email" class="form-control" name="email" id="email" value="<?php echo $this->getView()->usuario->__get('email') ;?>" required />
         </div>
       
       </div>
 
       <div class="mb-3">
-        <label for="USERTEL" class="form-label" >Telefone</label>
+        <label for="telefone" class="form-label" >Telefone</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-          <input type="tel" class="form-control" name="USERTEL" id="USERTEL" placeholder="(XX) XXXX-XXXX" value="<?php echo $this->getView()->usuario->__get('USERTEL') ;?>" required />
+          <input type="tel" class="form-control" name="telefone" id="telefone" placeholder="(XX) XXXX-XXXX" value="<?php echo $this->getView()->usuario->__get('telefone') ;?>" required />
         </div>
       
       </div>
 
       <div class="mb-3">
-        <label for="USERPASSWORD" class="form-label">Senha</label>
+        <label for="senha" class="form-label">Senha</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bi bi-lock"></i></span>
-          <input type="text" class="form-control" name="USERPASSWORD" id="USERPASSWORD" value="<?php echo $this->getView()->usuario->__get('USERPASSWORD') ;?>" required />
+          <input type="text" class="form-control" name="senha" id="senha" value="<?php echo $this->getView()->usuario->__get('senha') ;?>" required />
         </div>
       </div>
       <div class="mb-3" >
-        <label for="USERID" class="form-label"></label>
+        <label for="userId" class="form-label"></label>
         <div class="input-group">
-          <input type="hidden" class="form-control" name="USERID" id="USERID" value="<?php echo $this->getView()->usuario->__get('USERID'); ?>" required />
+          <input type="hidden" class="form-control" name="userId" id="userId" value="<?php echo $this->getView()->usuario->__get('userId'); ?>" required />
         </div>
       </div>
 

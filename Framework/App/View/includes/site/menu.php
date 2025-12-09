@@ -35,11 +35,11 @@
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Inicio
                     </a>
-                    <a class="nav-link" href="novas_denuncias">
+                    <a class="nav-link" href="\novas_denuncias">
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Nova Denuncia
                     </a>
-                    <a class="nav-link" href="denuncias_user">
+                    <a class="nav-link" href="\denuncias_user">
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Minhas Denuncias
                     </a>
