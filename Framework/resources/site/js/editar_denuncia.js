@@ -1,62 +1,30 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const params = new URLSearchParams(window.location.search);
 
-    const id = params.get('id');
-    const tipo = params.get('tipo');
-    const lat = parseFloat(params.get('lat'));
-    const lng = parseFloat(params.get('lng'));
-    const status = params.get('status');
-    const descricao = params.get('descricao');
-    // const data = params.get('data'); // remover ou implementar campo no HTML
+    const latInput = document.getElementById('latitude');
+    const lngInput = document.getElementById('longitude');
 
-    // Preenche os campos do formulário
-    if (id) document.getElementById('idDenuncia').value = id;
-    if (tipo) document.getElementById('tipoDenuncia').value = tipo;
-    if (status) document.getElementById('statusDenuncia').value = status;
-    if (descricao) document.getElementById('descricao').value = descricao;
-    // if (data) document.getElementById('dataDenuncia').value = data; // sem campo no HTML
-
-    // Inicializa o mapa
-    if (!isNaN(lat) && !isNaN(lng)) {
-        inicializarMapa(lat, lng);
-    } else {
-        inicializarMapa(-23.5505, -46.6333); // coords padrão
+    if (!latInput || !lngInput) {
+        console.error("Inputs de latitude/longitude não encontrados na página.");
+        return;
     }
 
-    // Evento submit do formulário
-    document.getElementById('formEditarDenuncia').addEventListener('submit', function (e) {
-        e.preventDefault();
+    const lat = parseFloat(latInput.value);
+    const lng = parseFloat(lngInput.value);
 
-        const dadosAtualizados = {
-            id: document.getElementById('idDenuncia').value,
-            tipo: document.getElementById('tipoDenuncia').value,
-            descricao: document.getElementById('descricao').value,
-            status: document.getElementById('statusDenuncia').value,
-            local: {
-                lat: parseFloat(document.getElementById('latitude').value),
-                lng: parseFloat(document.getElementById('longitude').value)
-            }
-        };
+    // Se vierem nulos ou vazios, coloca fallback
+    const latInicial = isNaN(lat) ? -23.5505 : lat;
+    const lngInicial = isNaN(lng) ? -46.6333 : lng;
 
-        console.log("Denúncia atualizada:", dadosAtualizados);
-        alert("Denúncia atualizada com sucesso!");
-        window.location.href = 'denuncias_user';
-    });
+    inicializarMapa(latInicial, lngInicial);
 });
 
-document.getElementById('btnVoltar').addEventListener('click', () => {
-    window.location.href = "oagina_incial";
+document.getElementById('btnCancelar').addEventListener('click', () => {
+    window.location.href = "denuncias_user";
 });
 
-// Função Logout
-function fazerLogout() {
-    localStorage.clear();
-    alert("Logout realizado com sucesso!");
-    window.location.href = "/";
-}
 
 function inicializarMapa(lat, lng) {
-    const mapa = L.map('mapa').setView([lat, lng], 13);
+    const mapa = L.map('mapa').setView([lat, lng], 15);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'
@@ -64,29 +32,22 @@ function inicializarMapa(lat, lng) {
 
     const marcador = L.marker([lat, lng], { draggable: true }).addTo(mapa);
 
-    // Atualiza inputs ao arrastar o marcador
     marcador.on('dragend', function (e) {
-        const { lat, lng } = e.target.getLatLng();
-        atualizarCoordenadas(lat, lng);
+        const pos = e.target.getLatLng();
+        atualizarCoordenadas(pos.lat, pos.lng);
     });
 
-    // Atualiza marcador ao clicar no mapa
     mapa.on('click', function (e) {
-        const { lat, lng } = e.latlng;
-        marcador.setLatLng([lat, lng]);
-        atualizarCoordenadas(lat, lng);
+        const pos = e.latlng;
+        marcador.setLatLng([pos.lat, pos.lng]);
+        atualizarCoordenadas(pos.lat, pos.lng);
     });
 
-    // Inicializa inputs
+    // Atualiza inputs de início
     atualizarCoordenadas(lat, lng);
 }
 
 function atualizarCoordenadas(lat, lng) {
-    const latInput = document.getElementById('latitude');
-    const lngInput = document.getElementById('longitude');
-
-    if (latInput && lngInput) {
-        latInput.value = lat.toFixed(6);
-        lngInput.value = lng.toFixed(6);
-    }
+    document.getElementById('latitude').value = lat.toFixed(6);
+    document.getElementById('longitude').value = lng.toFixed(6);
 }
