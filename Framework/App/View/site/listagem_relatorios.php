@@ -17,14 +17,28 @@
     <table class="table table-hover align-middle shadow-sm">
       <thead class="table-light">
         <tr>
-          <th>ID da Denúncia</th>
-          <th>Moderador</th>
-          <th>Data</th>
-          <th>Status</th>
-          <th>Ações</th>
+          <th class="text-center">ID do Relatório</th>
+          <th class="text-center">Tipo Denuncia</th>
+          <th class="text-center">Moderador</th>
+          <th class="text-center">Data</th>
+          <th class="text-center">Status</th>
+          <th class="text-center">Ações</th>
         </tr>
       </thead>
       <tbody id="tabelaRelatorios">
+        <?php foreach($this->getView()->listaRelatorios as $relatorio) {?> 
+            <tr>
+              <td class="text-center"><?php echo $relatorio->__get('relatorioId');?></td>
+              <td class="text-center"><?php echo $relatorio->__get('tipoDenuncia');?></td>
+              <td class="text-center"><?php echo $relatorio->__get('usuarioNome');?></td>
+              <td class="text-center"><?php echo $relatorio->__get('dataCriacaoRelatorio');?></td>
+              <td class="text-center"><?php echo $relatorio->__get('tipoStatus');?></td>
+              <td class="text-center"><a class="btn btn-primary" href='/visualizar_relatorio?id=<?php echo $relatorio->__get('relatorioId') ;?>'>Visualizar</a></td>
+            </tr>
+        <?php }?> 
+        
+        <?php ?> 
+        <?php ?> 
         <!-- Linhas serão preenchidas via JS -->
       </tbody>
     </table>

@@ -64,14 +64,14 @@
 
                 <?php if ($_SESSION['moderacaoId'] > 1) { ?>
 
-                    <a type="" class="btn btn-success" onclick="window.location.href = 'relatorio/denuncia/criar' ">
+                    <a type="" class="btn btn-success" onclick="window.location.href = 'relatorio/denuncia/selecionar?id=<?php echo $this->getView()->Denuncia->__get('denunciaId'); ?>' ">
                         <i class="bi bi-send-fill me-1"></i> Criar Relatório
-                    </a>
-                    <a type="" class="btn btn-danger" onclick="window.location.href = 'denuncia/excluir?id=<?php echo $this->getView()->Denuncia->__get('denunciaId');?>' ">
-                        <i class="bi bi-send-fill me-1"></i> Excluir 
                     </a>
 
                 <?php } ?>
+                <a type="" class="btn btn-danger" onclick="window.location.href = 'denuncia/excluir?id=<?php echo $this->getView()->Denuncia->__get('denunciaId'); ?>' ">
+                    <i class="bi bi-send-fill me-1"></i> Excluir
+                </a>
             </div>
         </form>
     </div>
