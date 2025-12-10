@@ -17,6 +17,7 @@ class LoginController extends Action {
         if($email === $Usuario->__get("email") && $senha === $Usuario->__get("senha") && $Usuario){
             $_SESSION['userId'] = $Usuario->__get('userId');            
             $_SESSION['moderacaoId'] = $Usuario->__get('moderacaoId');            
+            $_SESSION['tipoModeracao'] = $Usuario->__get('tipoModeracao');            
             header('Location: /pagina_inicial');
             exit;
         }
