@@ -5,43 +5,51 @@ namespace App\DAO;
 use App\DAO;
 use App\Model\RelatoriosModel;
 
-class RelatoriosDAO extends DAO{
+class RelatoriosDAO extends DAO
+{
     public function inserir($obj)
     {
-        $sql = "INSERT INTO Relatorios (
-        denunciaId, 
-        statusRelatorioId,
-        usuarioId,
-        resumo,
-        observacoes,
-        arquivos
-        )
-        values (
-        :denunciaId,
-        :statusRelatorioId,
-        :usuarioId,
-        :resumo,
-        :observacoes,
-        :arquivos
-        )";
+        try {
+            $sql = "INSERT INTO Relatorios (
+                denunciaId, 
+                statusRelatorioId,
+                usuarioId,
+                resumo,
+                observacoes,
+                arquivos
+            )
+            values (
+                :denunciaId,
+                :statusRelatorioId,
+                :usuarioId,
+                :resumo,
+                :observacoes,
+                :arquivos
+            )";
 
-        $stmt = $this->getConn()->prepare($sql);
+            $stmt = $this->getConn()->prepare($sql);
 
-        $denId = $obj->__get("denunciaId");
-        $statusRelId = $obj->__get("statusRelatorioId");
-        $usuarioId = $obj->__get("usuarioId");
-        $resumo = $obj->__get("resumo");
-        $observacoes = $obj->__get("observacoes");
-        $arquivos = $obj->__get("arquivos");
-        
-        $stmt->bindparam("denunciaId", $denId);
-        $stmt->bindparam("statusRelatorioId", $statusRelId);
-        $stmt->bindparam("usuarioId", $usuarioId);
-        $stmt->bindparam("resumo", $resumo);
-        $stmt->bindparam("observacoes", $observacoes);
-        $stmt->bindparam("arquivos", $arquivos);
+            $denId = $obj->__get("denunciaId");
+            $statusRelId = $obj->__get("statusRelatorioId");
+            $usuarioId = $obj->__get("usuarioId");
+            $resumo = $obj->__get("resumo");
+            $observacoes = $obj->__get("observacoes");
+            $arquivos = $obj->__get("arquivos");
 
-        $stmt->execute();
+            $stmt->bindparam("denunciaId", $denId);
+            $stmt->bindparam("statusRelatorioId", $statusRelId);
+            $stmt->bindparam("usuarioId", $usuarioId);
+            $stmt->bindparam("resumo", $resumo);
+            $stmt->bindparam("observacoes", $observacoes);
+            $stmt->bindparam("arquivos", $arquivos);
+
+            $stmt->execute();
+            header('Location: /listagem_relatorios');
+        } catch (\PDOException $ex) {
+
+            header("Location: /erroAoInserirRelatorio");
+            die();
+        }
     }
 
     public function excluir($obj)
@@ -49,18 +57,208 @@ class RelatoriosDAO extends DAO{
         throw new \Exception('Not implemented');
     }
 
-    public function buscarPorId($obj)
+    public function buscarPorId($id)
     {
-        throw new \Exception('Not implemented');
+        try {
+            $sql = "SELECT r.*,
+            u.userName AS usuarioNome,
+            s.tipo AS tipoStatus,
+            d.tipo AS tipoDenuncia
+            FROM Relatorios r 
+            JOIN Usuario u ON u.userId = r.usuarioId
+            JOIN `Status` s ON s.id = r.statusRelatorioId 
+            JOIN Denuncias d ON d.denunciaId = r.denunciaId
+            WHERE r.relatorioId=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindparam(':id', $id);
+            $stmt->execute();
+
+            $resultado = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if ($resultado > 0) {
+                $RelatorioModel = new RelatoriosModel();
+                $RelatorioModel->__set('relatorioId', $resultado['relatorioId']);
+                $RelatorioModel->__set('denunciaId', $resultado['denunciaId']);
+                $RelatorioModel->__set('statusRelatorioId', $resultado['statusRelatorioId']);
+                $RelatorioModel->__set('usuarioId', $resultado['usuarioId']);
+                $RelatorioModel->__set('resumo', $resultado['resumo']);
+                $RelatorioModel->__set('observacoes', $resultado['observacoes']);
+                $RelatorioModel->__set('arquivos', $resultado['arquivos']);
+                $RelatorioModel->__set('dataCriacaoRelatorio', $resultado['dataCriacaoRelatorio']);
+                $RelatorioModel->__set('usuarioNome', $resultado['usuarioNome']);
+                $RelatorioModel->__set('tipoStatus', $resultado['tipoStatus']);
+                $RelatorioModel->__set('tipoDenuncia', $resultado['tipoDenuncia']);
+                return $RelatorioModel;
+            }
+
+            return false;
+        } catch (\PDOException $ex) {
+            header('Location: /ErroAoBuscarPorIdRelatorio');
+            die();
+        }
+    }
+    public function buscarPorUsuarioId($id)
+    {
+        try {
+            $listaRelatorios = array();
+            $sql = "SELECT r.*,
+            u.userName AS usuarioNome,
+            s.tipo AS tipoStatus,
+            d.tipo AS tipoDenuncia
+            FROM Relatorios r 
+            JOIN Usuario u ON u.userId = r.usuarioId
+            JOIN `Status` s ON s.id = r.statusRelatorioId 
+            JOIN Denuncias d ON d.denunciaId = r.denunciaId
+            WHERE r.usuarioId=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindparam(':id', $id);
+            $stmt->execute();
+
+            $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            foreach ($resultado as $linha) {
+                $RelatorioModel = new RelatoriosModel();
+                $RelatorioModel->__set('relatorioId', $linha['relatorioId']);
+                $RelatorioModel->__set('denunciaId', $linha['denunciaId']);
+                $RelatorioModel->__set('statusRelatorioId', $linha['statusRelatorioId']);
+                $RelatorioModel->__set('usuarioId', $linha['usuarioId']);
+                $RelatorioModel->__set('resumo', $linha['resumo']);
+                $RelatorioModel->__set('observacoes', $linha['observacoes']);
+                $RelatorioModel->__set('arquivos', $linha['arquivos']);
+                $RelatorioModel->__set('dataCriacaoRelatorio', $linha['dataCriacaoRelatorio']);
+                $RelatorioModel->__set('usuarioNome', $linha['usuarioNome']);
+                $RelatorioModel->__set('tipoStatus', $linha['tipoStatus']);
+                $RelatorioModel->__set('tipoDenuncia', $linha['tipoDenuncia']);
+                array_push($listaRelatorios, $RelatorioModel);
+            }
+
+            return $listaRelatorios;
+        } catch (\PDOException $ex) {
+            header('Location: /ErroAoBuscarPorIdUsuario');
+            die();
+        }
     }
 
     public function alterar($obj)
     {
-        throw new \Exception('Not implemented');
+        try {
+            $sql = "UPDATE Relatorios SET denunciaId=:denunciaId, 
+                statusRelatorioId=:statusRelatorioId,
+                usuarioId=:usuarioId,
+                resumo=:resumo,
+                observacoes=:observacoes,
+                arquivos=:arquivos
+            WHERE relatorioId=:id";
+
+            $stmt = $this->getConn()->prepare($sql);
+            
+            $relatorioId =  $obj->__get('relatorioId');
+            $denunciaId = $obj->__get('denunciaId');
+            $statusRelId =  $obj->__get('statusRelatorioId');
+            $usuarioId = $obj->__get('usuarioId');
+            $resumo =   $obj->__get('resumo');
+            $observacoes =   $obj->__get('observacoes');
+            $arquivos = $obj->__get('arquivos');
+
+            $stmt->bindparam(':id', $relatorioId);
+            $stmt->bindparam(':denunciaId', $denunciaId);
+            $stmt->bindparam(':statusRelatorioId', $statusRelId);
+            $stmt->bindparam(':usuarioId', $usuarioId);
+            $stmt->bindparam(':resumo', $resumo);
+            $stmt->bindparam(':observacoes', $observacoes);
+            $stmt->bindparam(':arquivos', $arquivos);
+
+            $stmt->execute();
+            header("Location: /relatorios_user");
+        } catch (\PDOException $ex) {
+            var_dump($ex);
+            die();
+            header("Location: /erroAlterarRelatorio");
+            die();
+        }
     }
 
     public function listar()
     {
-        throw new \Exception('Not implemented');
+        try {
+            $listaRelatorios = array();
+            $sql = "SELECT r.*, 
+            u.userName AS usuarioNome, 
+            s.tipo AS tipoStatus 
+            d.tipo AS tipoDenuncia
+            FROM Relatorios r 
+            JOIN Usuario u ON u.userId = r.usuarioId
+            JOIN `Status` s ON s.id = r.statusRelatorioId
+            JOIN Denuncias d ON d.denunciaId = r.dencunciaId
+            ";
+            $stmt = $this->getConn()->prepare($sql);
+
+
+            $stmt->execute();
+
+            $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            foreach ($resultado as $linha) {
+                $RelatorioModel = new RelatoriosModel();
+                $RelatorioModel->__set('relatorioId', $linha['relatorioId']);
+                $RelatorioModel->__set('denunciaId', $linha['denunciaId']);
+                $RelatorioModel->__set('statusRelatorioId', $linha['statusRelatorioId']);
+                $RelatorioModel->__set('usuarioId', $linha['usuarioId']);
+                $RelatorioModel->__set('resumo', $linha['resumo']);
+                $RelatorioModel->__set('observacoes', $linha['observacoes']);
+                $RelatorioModel->__set('arquivos', $linha['arquivos']);
+                $RelatorioModel->__set('dataCriacaoRelatorio', $linha['dataCriacaoRelatorio']);
+                $RelatorioModel->__set('usuarioNome', $linha['usuarioNome']);
+                $RelatorioModel->__set('tipoStatus', $linha['tipoStatus']);
+                $RelatorioModel->__set('tipoDenuncia', $linha['tipoDenuncia']);
+                array_push($listaRelatorios, $RelatorioModel);
+            }
+
+            return $listaRelatorios;
+        } catch (\PDOException $ex) {
+            header('Location: /ErroAoListarPorUsuario');
+            die();
+        }
+    }
+    public function listarPorFinalizadas()
+    {
+        try {
+            $listaRelatorios = array();
+            $sql = "SELECT r.*,
+            d.tipo AS tipoDenuncia ,
+            u.userName AS usuarioNome,
+            s.tipo AS tipoStatus
+            FROM Relatorios r 
+            JOIN Usuario u ON u.userId = r.usuarioId
+            JOIN `Status` s ON s.id = r.statusRelatorioId 
+            JOIN Denuncias d ON d.denunciaId = r.denunciaId
+            WHERE s.tipo=:finalizada";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $finalizada= 'Finalizada';
+            $stmt->bindparam(':finalizada', $finalizada);
+            $stmt->execute();
+
+            $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            foreach ($resultado as $linha) {
+                $RelatorioModel = new RelatoriosModel();
+                $RelatorioModel->__set('relatorioId', $linha['relatorioId']);
+                $RelatorioModel->__set('denunciaId', $linha['denunciaId']);
+                $RelatorioModel->__set('statusRelatorioId', $linha['statusRelatorioId']);
+                $RelatorioModel->__set('usuarioId', $linha['usuarioId']);
+                $RelatorioModel->__set('resumo', $linha['resumo']);
+                $RelatorioModel->__set('observacoes', $linha['observacoes']);
+                $RelatorioModel->__set('arquivos', $linha['arquivos']);
+                $RelatorioModel->__set('dataCriacaoRelatorio', $linha['dataCriacaoRelatorio']);
+                $RelatorioModel->__set('usuarioNome', $linha['usuarioNome']);
+                $RelatorioModel->__set('tipoStatus', $linha['tipoStatus']);
+                $RelatorioModel->__set('tipoDenuncia', $linha['tipoDenuncia']);
+                array_push($listaRelatorios, $RelatorioModel);
+            }
+
+            return $listaRelatorios;
+        } catch (\PDOException $ex) {
+            header('Location: /ErroListarPorFinalizadas');
+            die();
+        }
     }
 }
