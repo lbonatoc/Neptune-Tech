@@ -55,8 +55,8 @@ CREATE TABLE IF NOT EXISTS Denuncias (
 
 CREATE TABLE IF NOT EXISTS Relatorios (
 	relatorioId int auto_increment primary key,
-    denunciaId int not null unique,
-    statusRelatorioId int not null unique default 4,
+    denunciaId int not null,
+    statusRelatorioId int not null default 4,
     usuarioId int not null,
     resumo text not null,
     observacoes text,
