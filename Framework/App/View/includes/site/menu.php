@@ -51,9 +51,10 @@
                     </a>
                     <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                         <nav class="sb-sidenav-menu-nested nav">
-                            <a class="nav-link" href="relatorios">Relatórios Gerais</a>
-                            <a class="nav-link" href="relatorios_tecnicos">Relatórios Técnicos</a>
-                            <a class="nav-link" href="listagem_relatorios">Analíse de Relatórios</a>
+                            <a class="nav-link" href="\relatorios">Relatórios Gerais</a>
+                            <a class="nav-link" href="\relatorios_user">Meus Relatórios</a>
+                            <a class="nav-link" href="\relatorios_tecnicos">Relatórios Técnicos</a>
+                            <a class="nav-link" href="\listagem_relatorios">Analise de Relatórios</a>
                         </nav>
                     </div>
                     <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
@@ -104,7 +105,7 @@
             </div>
             <div class="sb-sidenav-footer">
                 <div class="small">Logado como:</div>
-                Administrador
+                <?php echo $_SESSION['moderacaoId'] ?>
             </div>
         </nav>
     </div>
