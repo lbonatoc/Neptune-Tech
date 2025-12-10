@@ -11,7 +11,9 @@
         private $senha;
         private $telefone;
         private $dataCriacao;
-        private $moderacaoId;
+        private $moderacaoId;  // Foreign Key
+
+        private $tipoModeracao;  // JOIN 
 
         public function __get($indice) {
             return $this->$indice;
