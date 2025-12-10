@@ -31,15 +31,15 @@
             <div class="sb-sidenav-menu">
                 <div class="nav">
                     <div class="sb-sidenav-menu-heading">Usuário comum</div>
-                    <a class="nav-link" href="pagina_inicial">
+                    <a class="nav-link" href="/pagina_inicial">
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Inicio
                     </a>
-                    <a class="nav-link" href="\novas_denuncias">
+                    <a class="nav-link" href="/novas_denuncias">
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Nova Denuncia
                     </a>
-                    <a class="nav-link" href="\denuncias_user">
+                    <a class="nav-link" href="/denuncias_user">
                         <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                         Minhas Denuncias
                     </a>
@@ -51,10 +51,10 @@
                     </a>
                     <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                         <nav class="sb-sidenav-menu-nested nav">
-                            <a class="nav-link" href="\relatorios">Relatórios Gerais</a>
-                            <a class="nav-link" href="\relatorios_user">Meus Relatórios</a>
-                            <a class="nav-link" href="\relatorios_tecnicos">Relatórios Técnicos</a>
-                            <a class="nav-link" href="\listagem_relatorios">Analise de Relatórios</a>
+                            <a class="nav-link" href="/relatorios">Relatórios Gerais</a>
+                            <a class="nav-link" href="/relatorios_user">Meus Relatórios</a>
+                            <a class="nav-link" href="/relatorios_tecnicos">Relatórios Técnicos</a>
+                            <a class="nav-link" href="/listagem_relatorios">Analise de Relatórios</a>
                         </nav>
                     </div>
                     <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
@@ -71,8 +71,8 @@
                             <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordionPages">
                                 <nav class="sb-sidenav-menu-nested nav">
                                     <a class="nav-link" href="/">Login</a>
-                                    <a class="nav-link" href="cadastro">Cadastro</a>
-                                    <a class="nav-link" href="recuperar_senha">Recuperar a senha</a>
+                                    <a class="nav-link" href="/cadastro">Cadastro</a>
+                                    <a class="nav-link" href="/recuperar_senha">Recuperar a senha</a>
                                 </nav>
                             </div>
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#pagesCollapseError" aria-expanded="false" aria-controls="pagesCollapseError">
@@ -89,7 +89,7 @@
                         </nav>
                     </div>
                     <div class="sb-sidenav-menu-heading">Administrador</div>
-                    <a class="nav-link" href="permissoes_user">
+                    <a class="nav-link" href="/permissoes_user">
                         <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
                         Permissões de Usuários
                     </a>
@@ -105,7 +105,7 @@
             </div>
             <div class="sb-sidenav-footer">
                 <div class="small">Logado como:</div>
-                <?php echo $_SESSION['moderacaoId'] ?>
+                <?php echo $_SESSION['tipoModeracao'] ?>
             </div>
         </nav>
     </div>
