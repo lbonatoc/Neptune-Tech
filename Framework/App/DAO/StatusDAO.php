@@ -11,6 +11,28 @@ class StatusDAO extends DAO
     public function inserir($obj) {}
 
     public function excluir($obj) {}
+    public function buscarPorTipo($tipo) {
+        try {
+            $sql = "SELECT * FROM `Status` WHERE tipo=:tipo";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindparam(':tipo', $tipo);
+
+            $stmt->execute();
+            $resultado = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if ($resultado > 0) {
+                $StatusModel = new StatusModel();
+                $StatusModel->__set('id', $resultado['id']);
+                $StatusModel->__set('tipo', $resultado['tipo']);
+                return $StatusModel;
+            }
+
+            return false;
+        } catch (\PDOException $ex) {
+            header("Location: /erroAoBuscarPorId");
+            die();
+        }
+    }
 
     public function buscarPorId($id)
     {
