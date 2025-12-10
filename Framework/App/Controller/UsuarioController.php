@@ -6,6 +6,7 @@ use FW\Controller\Action;
 use App\Model\UsuarioModel;
 use App\DAO\UsuarioDAO;
 use App\Controller\LoginController;
+use App\DAO\ModeracaoDAO;
 
 class UsuarioController extends Action {
     
@@ -41,7 +42,34 @@ class UsuarioController extends Action {
         $usuarios = $UsuarioDAO->listar();
 
         $this->getView()->listar_usuarios = $usuarios;
-        $this->render('../site/listar_usuarios', 'site');
+        $this->render('../site/permissoes_user', 'site');
+
+    }
+
+    public function editarModeracao() {
+        $idUsuario = $_GET['id'];
+
+        $UsuarioDAO = new UsuarioDAO();
+
+        $Usuario = $UsuarioDAO->buscarPorId($idUsuario);
+        $ModeracaoDAO = new ModeracaoDAO();
+        $listaModeracao = $ModeracaoDAO->listar();
+
+        $this->getView()->usuario = $Usuario;
+        $this->getView()->listaModeracao = $listaModeracao;
+        $this->render('\..\site\editar_permissao_user', 'site');
+    }
+
+     public function atualizarModeracaoUsuario() {
+        $user = new UsuarioModel();
+        $userDAO = new UsuarioDAO();
+
+        $user->__set("userId", $_POST['userId']);
+        $user->__set("moderacaoId", $_POST['idNovaModeracao']);
+
+        $userDAO->alterarModeracao($user);
+
+        header('Location:  /permissoes_user');
 
     }
 
@@ -77,7 +105,7 @@ class UsuarioController extends Action {
 
         $userDAO->alterar($user);
 
-        header('Location:  /listar_usuarios');
+        header('Location:  /configuracoes');
 
     }
 
@@ -87,7 +115,7 @@ class UsuarioController extends Action {
 
         if(isset($_GET['id'])) {
             $UsuarioDAO->excluir($_GET['id']);
-            header('Location: /listar_usuarios');
+            header('Location: /logout');
         }
     }
 
