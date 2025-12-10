@@ -87,10 +87,33 @@ class UsuarioDAO extends DAO
         }
     }
 
+    public function alterarModeracao($obj)
+    {
+        try {
+            $sql = "UPDATE Usuario 
+            SET 
+            moderacaoId=:moderacaoId
+            WHERE userId=:id";
+
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindParam(':id', $obj->__get("userId"));
+            $stmt->bindParam(':moderacaoId', $obj->__get("moderacaoId"));
+            
+
+            $stmt->execute();
+        } catch (\PDOException $ex) {
+            header('Location: /error101');
+            die();
+        }
+    }
+
     public function buscarPorId($id)
     {
         try {
-            $sql = "SELECT * FROM USUARIO WHERE userId=:id";
+            $sql = "SELECT u.*, m.tipo AS tipoModeracao FROM Usuario u
+            JOIN Moderacao m ON m.id = u.moderacaoId
+            WHERE userId=:id";
             $stmt = $this->getConn()->prepare($sql);
             $stmt->bindParam(':id', $id);
             $stmt->execute();
@@ -103,6 +126,7 @@ class UsuarioDAO extends DAO
                 $user->__set('cpf', $result['cpf']);
                 $user->__set('senha', $result['senha']);
                 $user->__set('telefone', $result['telefone']);
+                $user->__set('tipoModeracao', $result['tipoModeracao']);
 
                 return $user;
             } else {
@@ -118,7 +142,11 @@ class UsuarioDAO extends DAO
     {
         try {
             $listaUsuarios = array();
-            $sql = "SELECT * FROM USUARIO ORDER BY userId ASC";
+            $sql = "SELECT u.*,
+            m.tipo AS tipoModeracao
+            FROM Usuario u
+            JOIN Moderacao m ON m.id = u.moderacaoId
+            ORDER BY u.userId ASC";
 
             $stmt = $this->getConn()->prepare($sql);
             $stmt->execute();
@@ -134,6 +162,7 @@ class UsuarioDAO extends DAO
                 $user->__set('telefone', $linha['telefone']);
                 $user->__set('dataCriacao', $linha['dataCriacao']);
                 $user->__set('moderacaoId', $linha['moderacaoId']);
+                $user->__set('tipoModeracao', $linha['tipoModeracao']);
 
                 array_push($listaUsuarios, $user);
             }
@@ -148,7 +177,11 @@ class UsuarioDAO extends DAO
     public function buscarPorEmail($email)
     {
         try {
-            $sql = "select * from usuario where email = :email limit 1";
+            $sql = "SELECT u.*, 
+            m.tipo AS tipoModeracao
+            FROM usuario u
+            JOIN Moderacao m ON m.id = u.moderacaoId
+            where email = :email limit 1";
             $stmt = $this->getConn()->prepare($sql);
 
             $stmt->bindparam(':email', $email);
@@ -169,6 +202,7 @@ class UsuarioDAO extends DAO
             $user->__set('telefone', $linha['telefone']);
             $user->__set('dataCriacao', $linha['dataCriacao']);
             $user->__set('moderacaoId', $linha['moderacaoId']);
+            $user->__set('tipoModeracao', $linha['tipoModeracao']);
 
 
             return $user;
