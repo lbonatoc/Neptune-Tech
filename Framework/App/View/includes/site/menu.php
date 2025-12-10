@@ -20,7 +20,7 @@
                 <li>
                     <hr class="dropdown-divider" />
                 </li>
-                <li><a class="dropdown-item" href="/">Logout</a></li>
+                <li><a class="dropdown-item" href="/logout">Logout</a></li>
             </ul>
         </li>
     </ul>
@@ -52,9 +52,11 @@
                     <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                         <nav class="sb-sidenav-menu-nested nav">
                             <a class="nav-link" href="/relatorios">Relatórios Gerais</a>
-                            <a class="nav-link" href="/relatorios_user">Meus Relatórios</a>
-                            <a class="nav-link" href="/relatorios_tecnicos">Relatórios Técnicos</a>
-                            <a class="nav-link" href="/listagem_relatorios">Analise de Relatórios</a>
+                            <?php if ($_SESSION['moderacaoId'] > 1) { ?>
+                                <a class="nav-link" href="/relatorios_user">Meus Relatórios</a>
+                                <a class="nav-link" href="/relatorios_tecnicos">Relatórios Técnicos</a>
+                                <a class="nav-link" href="/listagem_relatorios">Analise de Relatórios</a>
+                            <?php } ?>
                         </nav>
                     </div>
                     <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
@@ -89,10 +91,12 @@
                         </nav>
                     </div>
                     <div class="sb-sidenav-menu-heading">Administrador</div>
-                    <a class="nav-link" href="/permissoes_user">
-                        <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
-                        Permissões de Usuários
-                    </a>
+                    <?php if ($_SESSION['moderacaoId'] > 2) { ?>
+                        <a class="nav-link" href="/permissoes_user">
+                            <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
+                            Permissões de Usuários
+                        </a>
+                    <?php } ?>
                     <a class="nav-link" href="charts.html">
                         <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
                         Charts
