@@ -13,17 +13,32 @@
             <!-- Tabela de usuários -->
             <div class="table-responsive">
                 <table class="table table-striped table-hover align-middle">
-                    <thead class="table-primary">
+                    <thead class="table-primary text-center">
                         <tr>
                             <th>ID</th>
                             <th>CPF</th>
                             <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
                             <th>Permissão</th>
+                            <th>data de Criação</th>
                             <th class="text-center">Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="tabelaUsuarios">
-                        <!-- Conteúdo será inserido via JS -->
+                    <tbody id="tabelaUsuarios" class="text-center">
+                        <?php foreach ($this->getView()->listar_usuarios as $user) { ?>
+                            <tr>
+                                <td><?php echo $user->__get('userId'); ?></td>
+                                <td><?php echo $user->__get('cpf'); ?></td>
+                                <td><?php echo $user->__get('userName'); ?></td>
+                                <td><?php echo $user->__get('email'); ?></td>
+                                <td><?php echo $user->__get('telefone'); ?></td>
+                                <td><?php echo $user->__get('tipoModeracao'); ?></td>
+                                <td><?php echo $user->__get('dataCriacao'); ?></td>
+                                
+                                <td><a class="btn btn-outline-primary" href="editar/moderacao?id=<?php echo $user->__get('userId'); ?>">Editar</a>  <a class="btn btn-outline-danger" href="usuario/excluir?id=<?php echo $user->__get('userId'); ?>">Excluir</a></td>
+                            </tr>
+                        <?php } ?>
                     </tbody>
                 </table>
             </div>
