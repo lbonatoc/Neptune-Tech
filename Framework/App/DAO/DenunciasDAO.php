@@ -4,6 +4,7 @@ namespace App\DAO;
 
 use App\DAO;
 use App\Model\DenunciasModel;
+use App\Model\RelatoriosModel;
 
 class DenunciasDAO extends DAO
 {
@@ -91,6 +92,42 @@ class DenunciasDAO extends DAO
         } catch (\PDOException $ex) {
             header("Location: /erroAlterar");
             var_dump($ex);
+            die();
+        }
+    }
+
+    public function contarDenunciasPorMes()
+    {
+        try {
+            $sql = "SELECT 
+            MONTH(dataDenuncia) AS mes,
+            idStatus,
+            COUNT(*) AS total
+            FROM Denuncias
+            GROUP BY MONTH(dataDenuncia), idStatus
+            ORDER BY mes;
+            ";
+
+            $stmt = $this->getConn()->prepare($sql);
+            $stmt->execute();
+            
+            $resultado = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            $lista = array();
+
+            foreach ($resultado as $linha) {
+                $relatorio = new RelatoriosModel();
+
+                $relatorio->__set('mes', $linha['mes']);
+                $relatorio->__set('statusId', $linha['idStatus']);
+                $relatorio->__set('total', $linha['total']);
+
+                array_push($lista, $relatorio);
+            }
+
+            return $lista;
+        } catch (\PDOException $ex) {
+            header("Location: /erroAoContarDenuncias");
             die();
         }
     }
