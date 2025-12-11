@@ -11,24 +11,49 @@ use App\DAO\ModeracaoDAO;
 class UsuarioController extends Action {
     
     public function inserirUsuario() {
-        $USUARIO = new UsuarioModel();
-        $USUARIODAO = new UsuarioDAO();
+        $Usuario = new UsuarioModel();
+        $UsuarioDAO = new UsuarioDAO();
 
-        if(!isset($_POST['userName']) || !isset($_POST['email']) 
-            || !isset($_POST['cpf']) || !isset($_POST['senha']) || !isset($_POST['telefone']) )
+        $userName = $_POST['userName'];
+        $email = $_POST['email'];
+        $cpf = $_POST['cpf'];
+        $senha = $_POST['senha'];
+        $telefone = $_POST['telefone'];
+
+        $usuarios = $UsuarioDAO->listar();
+
+        foreach($usuarios as $user) {
+            if($cpf === $user->__get('cpf')) {
+                $this->getView()->erro = 'Já há um cadastro neste CPF';
+                $this->render('/../site/cadastro', '');
+                die();
+            }elseif ($telefone === $user->__get('telefone') ) {
+                $this->getView()->erro = 'Já há um cadastro com este Telefone';
+                $this->render('/../site/cadastro', '');
+                die();
+            } elseif($email === $user->__get('email') ) {
+                $this->getView()->erro = 'Já há um cadastro neste email';
+                $this->render('/../site/cadastro', '');
+                die();
+            }
+        }
+ 
+        if(!isset($userName) || !isset($email) 
+            || !isset($cpf) || !isset($senha) || !isset($telefone) )
         {
             header('Location: \cadastro?status=203');
             die();
         }
 
-        $USUARIO->__set('userName', $_POST['userName']);
-        $USUARIO->__set('email', $_POST['email']);
-        $USUARIO->__set('cpf', $_POST['cpf']);
-        $USUARIO->__set('senha', $_POST['senha']);
-        $USUARIO->__set('telefone', $_POST['telefone']);
+        
+        $Usuario->__set('userName', $userName);
+        $Usuario->__set('email', $email);
+        $Usuario->__set('cpf', $cpf);
+        $Usuario->__set('senha', $senha);
+        $Usuario->__set('telefone', $telefone);
      
 
-        $USUARIODAO->inserir($USUARIO);
+        $UsuarioDAO->inserir($Usuario);
     
     }
 
