@@ -34,6 +34,11 @@
                       <input class="form-control" id="senha" name="senha" type="password" placeholder="Password" />
                       <label for="senha">Senha</label>
                     </div>
+                    <?php if (isset($this->getView()->erro)) { ?>
+                      <div class="alert alert-danger m-2">
+                        <?php echo $this->getView()->erro ?>
+                      </div>
+                    <?php } ?>
                     <div class="form-check mb-3">
                       <input class="form-check-input" id="inputRememberPassword" type="checkbox" value="" />
                       <label class="form-check-label" for="inputRememberPassword">Lembre-me</label>
@@ -66,10 +71,10 @@
       </div>
     </footer>
   </div>
-</div>
+  </div>
 
-<script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/bootstrap.min.js" crossorigin="anonymous"></script>
-<script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/scripts.js"></script>
+  <script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/bootstrap.min.js" crossorigin="anonymous"></script>
+  <script src="<?= $_ENV['BASE_URL']; ?>/resources/site/js/scripts.js"></script>
 
 
 </body>
