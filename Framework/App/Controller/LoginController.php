@@ -13,23 +13,34 @@ class LoginController extends Action {
         $senha = $_POST['senha'];
         $UsuarioDAO = new UsuarioDAO();
         $Usuario = $UsuarioDAO->buscarPorEmail($email);
+
+        if($Usuario == false) {
+            $this->getView()->erro= "Usuário não cadastrado";
+            $this->render('/../site/index', '');
+            die();
+        }
+
+        $emailCorreto = $email === $Usuario->__get("email");
+        $senhaCorreta = $senha === $Usuario->__get("senha");
         
-        if($email === $Usuario->__get("email") && $senha === $Usuario->__get("senha") && $Usuario){
+        if($emailCorreto && $senhaCorreta){
             $_SESSION['userId'] = $Usuario->__get('userId');            
             $_SESSION['moderacaoId'] = $Usuario->__get('moderacaoId');            
             $_SESSION['tipoModeracao'] = $Usuario->__get('tipoModeracao');            
             header('Location: /pagina_inicial');
-            exit;
+            die();
+        }elseif($emailCorreto && !$senhaCorreta){
+            $this->getView()->erro= "Senha incorreta";
+            $this->render('/../site/index', '');
+            die();
         }
 
-        header('Location: /login?erro=1');
-        exit;
     }
 
     public function logout() {
         session_destroy();
         header('Location: /');
-        exit;
+        die();
     }
 
     public function validaAutenticacao()
