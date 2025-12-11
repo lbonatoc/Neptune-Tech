@@ -61,7 +61,7 @@ class UsuarioDAO extends DAO
     public function alterar($obj)
     {
         try {
-            $sql = "UPDATE USUARIO 
+            $sql = "UPDATE Usuario
            SET 
            userId=:id,
            userName=:name,
