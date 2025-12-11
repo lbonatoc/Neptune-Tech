@@ -61,7 +61,7 @@
 
                     <div class="mt-4 text-end">
                         <button type="submit" class="btn btn-primary">Salvar Alterações</button>
-                        <button type="button" class="btn btn-danger ms-1">cancelar</button>
+                        <button type="button" class="btn btn-danger ms-1" onclick="history.back()">cancelar</button>
                     </div>
 
                     <div id="alertSucesso" class="alert alert-success mt-3 d-none text-center" role="alert">
