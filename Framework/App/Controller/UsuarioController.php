@@ -32,6 +32,16 @@ class UsuarioController extends Action {
     
     }
 
+    public function abrirConfiguracoes() {
+        $idUsuario = $_SESSION['userId'];
+
+        $UsuarioDAO = new UsuarioDAO();
+        $Usuario = $UsuarioDAO->buscarPorId($idUsuario);
+
+        $this->getView()->usuario = $Usuario;
+        $this->render('/../site/configuracoes', '');
+    }
+
     public function listarUsuarios() {
 
         $title = "Listagem de Usuários";
@@ -105,7 +115,7 @@ class UsuarioController extends Action {
 
         $userDAO->alterar($user);
 
-        header('Location:  /configuracoes');
+        header('Location:  /pagina_inicial');
 
     }
 
