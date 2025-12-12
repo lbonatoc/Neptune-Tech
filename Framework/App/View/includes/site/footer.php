@@ -38,6 +38,7 @@
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/permissoes_user.js"></script>
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/editar_denuncia.js"></script>
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/configuracoes.js"></script>
+<script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/relatorios_user.js"></script>
 
 </body>
 
