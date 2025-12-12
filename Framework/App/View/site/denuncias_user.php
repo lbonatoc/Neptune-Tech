@@ -21,12 +21,30 @@
                             </form>
                         </div>
                     <?php  } ?>
-                    <div class="ms-3">
-                        <form class="d-flex" role="search" action="buscar/filtro" method="POST">
-                            <input class="form-control me-2" type="search" placeholder="Busque por id ou texto" aria-label="filtro" />
-                            <button class="btn btn-outline-success" type="submit">filtrar</button>
-                        </form>
+                    <div class="row mb-3 px-3">
+                        <div class="col-md-4">
+                            <input id="filtroTexto" type="text" class="form-control" placeholder="Filtrar por texto...">
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="filtroStatus" class="form-select">
+                                <option value="">Todos os status</option>
+                                <option value="Pendente">Pendente</option>
+                                <option value="Em análise">Em análise</option>
+                                <option value="Concluída">Concluída</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="filtroTipo" class="form-select">
+                                <option value="">Todos os tipos</option>
+                                <option value="Poluição">Poluição</option>
+                                <option value="Pesca Ilegal">Pesca Ilegal</option>
+                                <option value="Vazamento">Vazamento</option>
+                            </select>
+                        </div>
                     </div>
+
                 </div>
             </nav>
 
@@ -47,7 +65,7 @@
                         <?php foreach ($this->getView()->listaDenuncias as $denuncia) { ?>
                             <tr id="<?php echo $denuncia->__get('denunciaId'); ?>">
                                 <td><?php echo $denuncia->__get('denunciaId'); ?></td>
-                                <td><?php echo $denuncia->__get('userName');?></td>
+                                <td><?php echo $denuncia->__get('userName'); ?></td>
                                 <td><?php echo $denuncia->__get('tipo'); ?></td>
                                 <td><?php echo $denuncia->__get('dataDenuncia'); ?></td>
                                 <td><span class="badge bg-warning text-dark"><?php echo $denuncia->__get('status'); ?></span></td>

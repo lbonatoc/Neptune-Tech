@@ -1,58 +1,52 @@
-let denunciaParaExcluirId = null;
+document.addEventListener("DOMContentLoaded", () => {
 
-document.getElementById('confirmarExclusao').addEventListener('click', function () {
-    console.log("Confirmar Exclusão clicado")
-    const linha = document.getElementById(`denuncia-${denunciaParaExcluirId}`);
-    if (linha) linha.remove();
+    const filtroTexto = document.getElementById("filtroTexto");
+    const filtroStatus = document.getElementById("filtroStatus");
+    const filtroTipo = document.getElementById("filtroTipo");
 
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalExcluir'));
-    modal.hide();
+    const linhas = document.querySelectorAll("tbody tr");
 
-    alert(`Denúncia #${denunciaParaExcluirId} excluída com sucesso!`);
+    function aplicarFiltros() {
+
+        let texto = filtroTexto.value.toLowerCase();
+        let statusFiltro = filtroStatus.value.toLowerCase();
+        let tipoFiltro = filtroTipo.value.toLowerCase();
+
+        linhas.forEach(tr => {
+
+            let id = tr.children[0].textContent.toLowerCase();
+            let usuario = tr.children[1].textContent.toLowerCase();
+            let tipo = tr.children[2].textContent.toLowerCase();
+            let data = tr.children[3].textContent.toLowerCase();
+            let status = tr.children[4].textContent.toLowerCase();
+
+            // Filtro texto (busca em todas as colunas principais)
+            let passaTexto = (
+                id.includes(texto) ||
+                usuario.includes(texto) ||
+                tipo.includes(texto) ||
+                data.includes(texto) ||
+                status.includes(texto)
+            );
+
+            // Filtro de status
+            let passaStatus = statusFiltro === "" || status.includes(statusFiltro);
+
+            // Filtro de tipo
+            let passaTipo = tipoFiltro === "" || tipo.includes(tipoFiltro);
+
+            // Exibir ou ocultar
+            if (passaTexto && passaStatus && passaTipo) {
+                tr.style.display = "";
+            } else {
+                tr.style.display = "none";
+            }
+        });
+    }
+
+    filtroTexto.addEventListener("input", aplicarFiltros);
+    filtroStatus.addEventListener("change", aplicarFiltros);
+    filtroTipo.addEventListener("change", aplicarFiltros);
+
 });
 
-document.getElementById('btnVoltar').addEventListener('click', () => {
-    window.location.href = 'Pagina_inicial.html';
-});
-
-function abrirModalVisualizar() {
-    document.getElementById('view-id').innerText = "#001";
-    document.getElementById('view-tipo').innerText = "Pesca Ilegal";
-    document.getElementById('view-data').innerText = "10/06/2025";
-    document.getElementById('view-local').innerText = "-23.5505, -46.6333";
-    document.getElementById('view-status').innerHTML = '<span class="badge bg-warning text-dark">Em análise</span>';
-    document.getElementById('view-descricao').innerText = "A denúncia relata atividade suspeita de pesca em área restrita.";
-
-    const modal = new bootstrap.Modal(document.getElementById('modalVisualizar'));
-    modal.show();
-}
-
-
-function editarDenuncia(id, tipo, local, data, descricao, status) {
-  const url = `editar_denuncia?id=${id}&tipo=${encodeURIComponent(tipo)}&local=${encodeURIComponent(local)}&data=${encodeURIComponent(data)}&descricao=${encodeURIComponent(descricao)}&status=${encodeURIComponent(status)}`;
-  window.location.href = url;
-}
-
-document.getElementById('formEditar').addEventListener('submit', function (e) {
-    e.preventDefault();
-    alert("Denúncia atualizada com sucesso!");
-    const modal = bootstrap.Modal.getInstance(document.getElementById('modalEditar'));
-    modal.hide();
-});
-
-
-
-function abrirModalExcluir(id) {
-    denunciaParaExcluirId = id;
-    document.getElementById('excluir-info').innerText = `#${id}`;
-    const modal = new bootstrap.Modal(document.getElementById('modalExcluir'));
-    modal.show();
-}
-
-
-
-function fazerLogout() {
-    localStorage.clear();
-    alert("Logout realizado com sucesso!");
-    window.location.href = "Index.html";
-}
