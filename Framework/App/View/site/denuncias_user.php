@@ -6,59 +6,72 @@
 
         <div class="card p-4 m-4">
             <!-- Tabela de denúncias -->
-            <nav class="navbar bg-body-tertiary">
-                <div class="d-flex flex-row justify-content-between">
-                    <div class="">
+            <nav class="navbar bg-body-tertiary px-3 py-3">
+
+                <div class="container-fluid">
+
+                    <!-- TÍTULO -->
+                    <div class="d-flex align-items-center">
                         <h2 class="mb-2">Minhas Denúncias</h2>
                     </div>
+
+                    <!-- BOTÕES DE MODERAÇÃO (somente se permitido) -->
                     <?php if ($_SESSION['moderacaoId'] > 1) { ?>
-                        <div class="d-flex flex-row justify-content-evenly align-items-center">
-                            <form class="container-fluid" action="/denuncias/listar" method="POST">
-                                <button class="btn btn-sm btn-outline-primary " type="submit">Denuncias de todos os usuários</button>
-                            </form>
-                            <form class="container-fluid" action="/denuncias_user" method="POST">
-                                <button class="btn btn-sm btn-outline-warning p-2" type="submit">Apenas as minhas</button>
-                            </form>
-                        </div>
-                    <?php  } ?>
-                    <div class="row mb-3 px-3">
-                        <div class="col-md-4">
-                            <input id="filtroTexto" type="text" class="form-control" placeholder="Filtrar por texto...">
-                        </div>
+                        <div class="d-flex gap-2">
 
-                        <div class="col-md-3">
-                            <select id="filtroStatus" class="form-select">
-                                <option value="">Todos os status</option>
-                                <option value="Pendente">Pendente</option>
-                                <option value="Em análise">Em análise</option>
-                                <option value="Concluída">Concluída</option>
-                            </select>
-                        </div>
+                            <form action="/denuncias/listar" method="POST">
+                                <button class="btn btn-sm btn-outline-primary" type="submit">
+                                    Denuncias de todos os usuários
+                                </button>
+                            </form>
 
-                        <div class="col-md-3">
-                            <select id="filtroTipo" class="form-select">
-                                <option value="">Todos os tipos</option>
-                                <option value="Poluição">Poluição</option>
-                                <option value="Pesca Ilegal">Pesca Ilegal</option>
-                                <option value="Vazamento">Vazamento</option>
-                            </select>
+                            <form action="/denuncias_user" method="POST">
+                                <button class="btn btn-sm btn-outline-warning" type="submit">
+                                    Apenas as minhas
+                                </button>
+                            </form>
+
                         </div>
+                    <?php } ?>
+
+                    <!-- FILTROS -->
+                    <div class="d-flex gap-2">
+
+                        <input id="filtroTexto" type="text" class="form-control"
+                            placeholder="Filtrar por texto..." style="width: 200px;">
+
+                        <select id="filtroStatus" class="form-select" style="width: 150px;">
+                            <option value="">Todos os status</option>
+                            <option value="Pendente">Pendente</option>
+                            <option value="Em analise">Em análise</option>
+                            <option value="Concluida">Concluída</option>
+                        </select>
+
+                        <select id="filtroTipo" class="form-select" style="width: 180px;">
+                            <option value="">Todos os tipos</option>
+                            <option value="Poluicao Marinha">Poluição</option>
+                            <option value="Pesca Ilegal">Pesca Ilegal</option>
+                            <option value="Trafico Marinho">Tráfico Marinho</option>
+                            <option value="Embarcacao Suspeita">Embarcação Suspeita</option>
+                        </select>
+
                     </div>
 
                 </div>
+
             </nav>
 
             <div class="table-responsive">
 
-                <table class="table table-striped table-hover align-middle">
-                    <thead class="table-primary">
+                <table class="table table-striped table-hover align-middle shadow-sm text-center">
+                    <thead class="table-dark">
                         <tr>
                             <th>ID</th>
                             <th>Nome de Usuario</th>
                             <th>Tipo</th>
                             <th>Data</th>
                             <th>Status</th>
-                            <th class="text-center">Ações</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -68,8 +81,14 @@
                                 <td><?php echo $denuncia->__get('userName'); ?></td>
                                 <td><?php echo $denuncia->__get('tipo'); ?></td>
                                 <td><?php echo $denuncia->__get('dataDenuncia'); ?></td>
-                                <td><span class="badge bg-warning text-dark"><?php echo $denuncia->__get('status'); ?></span></td>
-                                <td class="text-center">
+                                <?php if ($denuncia->__get('status') == 'Pendente') { ?>
+                                    <td><span class="badge bg-secondary text-light"><?php echo $denuncia->__get('status'); ?></span></td>
+                                <?php } elseif ($denuncia->__get('status') == 'Em analise') { ?>
+                                    <td><span class="badge bg-warning text-light"><?php echo $denuncia->__get('status'); ?></span></td>
+                                <?php } else { ?>
+                                    <td><span class="badge bg-success text-light"><?php echo $denuncia->__get('status'); ?></span></td>
+                                <?php } ?>
+                                <td>
                                     <a class="btn btn-sm btn-outline-info me-1" href='/detalhes_denuncias?id=<?php echo $denuncia->__get('denunciaId'); ?>'>Detalhes<i
                                             class="bi bi-eye"></i></a>
                                     <a class="btn btn-sm btn-outline-warning" href="/editar_denuncia?id=<?php echo $denuncia->__get('denunciaId') ?>">Editar</a>
@@ -84,59 +103,4 @@
             </div>
         </div>
     </main>
-</div>
-
-<!-- Modais: Visualizar / Editar / Excluir -->
-<!-- Modal Visualizar -->
-<div class="modal fade" id="modalVisualizar" tabindex="-1" aria-labelledby="modalVisualizarLabel"
-    aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header bg-primary text-light">
-                <h5 class="modal-title" id="modalVisualizarLabel">Detalhes da Denúncia</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                <dl class="row">
-                    <dt class="col-sm-3">ID</dt>
-                    <dd class="col-sm-9" id="view-id">#001</dd>
-                    <dt class="col-sm-3">Tipo</dt>
-                    <dd class="col-sm-9" id="view-tipo"></dd>
-                    <dt class="col-sm-3">Data</dt>
-                    <dd class="col-sm-9" id="view-data"></dd>
-                    <dt class="col-sm-3">Local</dt>
-                    <dd class="col-sm-9" id="view-local"></dd>
-                    <dt class="col-sm-3">Status</dt>
-                    <dd class="col-sm-9" id="view-status"></dd>
-                    <dt class="col-sm-3">Descrição</dt>
-                    <dd class="col-sm-9" id="view-descricao"></dd>
-                </dl>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- Modal Exclusão -->
-<div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="modalExcluirLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header bg-danger text-white">
-                <h5 class="modal-title" id="modalExcluirLabel">Confirmar Exclusão</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-                    aria-label="Fechar"></button>
-            </div>
-            <div class="modal-body">
-                <p>Tem certeza que deseja excluir a denúncia <strong id="excluir-info">#...</strong>?</p>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button class="btn btn-danger" id="confirmarExclusao">Excluir</button>
-            </div>
-        </div>
-    </div>
 </div>
