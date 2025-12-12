@@ -1,8 +1,11 @@
 <!-- Conteúdo principal -->
 <main class="container-fluid px-4 py-4">
-  <h2 class="mb-4">Relatório Técnico</h2>
+
 
   <form id="formEstudo" class="card shadow-sm p-4" action="/relatorio/inserir" method="POST">
+    <div class="d-flex align-items-center">
+      <h2 class="mb-2">Relatórios Tecnicos</h2>
+    </div>
     <div class="row g-3">
       <!-- ID da denúncia -->
       <div class="col-md-6">
@@ -10,7 +13,7 @@
         <?php if (isset($this->getView()->denunciaId)) { ?>
           <input type="text" class="form-control" id="denunciaId" name="denunciaId" placeholder="Ex: 12345" value="<?php echo $this->getView()->denunciaId; ?>" required />
         <?php } else { ?>
-          <input type="text" class="form-control" id="denunciaId" name="denunciaId" placeholder="Ex: 12345"  required />
+          <input type="text" class="form-control" id="denunciaId" name="denunciaId" placeholder="Ex: 12345" required />
         <?php } ?>
         <button type="button" class="btn btn-outline-primary mt-1" onclick="window.location.href='/denuncias/listar'">Procurar denuncia</button>
       </div>

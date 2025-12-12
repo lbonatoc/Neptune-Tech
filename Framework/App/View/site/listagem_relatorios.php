@@ -14,8 +14,8 @@
   </div>
   <div class="table-responsive">
 
-    <table class="table table-hover align-middle shadow-sm">
-      <thead class="table-light">
+    <table class="table table-striped table-hover align-middle shadow-sm">
+      <thead class="table-dark">
         <tr>
           <th class="text-center">ID do Relatório</th>
           <th class="text-center">Tipo Denuncia</th>

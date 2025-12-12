@@ -1,6 +1,8 @@
 <!-- Conteúdo principal -->
 <main class="container-fluid px-4 py-4">
-  <h2 class="mb-4">Meus Relatórios</h2>
+  <div class="d-flex align-items-center">
+    <h2 class="mb-2">Meus Relatórios</h2>
+  </div>
 
   <div class="row mb-3">
     <div class="col-md-4">
@@ -14,33 +16,33 @@
   </div>
   <div class="table-responsive">
 
-    <table class="table table-hover align-middle shadow-sm">
-      <thead class="table-light">
+    <table class="table table-hover table-striped align-middle shadow-sm text-center">
+      <thead class="table-dark">
         <tr>
-          <th class="text-center">ID do Relatório</th>
-          <th class="text-center">Tipo Denuncia</th>
-          <th class="text-center">Moderador</th>
-          <th class="text-center">Data</th>
-          <th class="text-center">Status</th>
-          <th class="text-center">Ações</th>
+          <th>ID do Relatório</th>
+          <th>Tipo Denuncia</th>
+          <th>Moderador</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th>Ações</th>
         </tr>
       </thead>
       <tbody id="tabelaRelatorios">
-        <?php foreach($this->getView()->listaRelatorios as $relatorio) {?> 
-            <tr>
-              <td class="text-center"><?php echo $relatorio->__get('relatorioId');?></td>
-              <td class="text-center"><?php echo $relatorio->__get('tipoDenuncia');?></td>
-              <td class="text-center"><?php echo $relatorio->__get('usuarioNome');?></td>
-              <td class="text-center"><?php echo $relatorio->__get('dataCriacaoRelatorio');?></td>
-              <td class="text-center"><?php echo $relatorio->__get('tipoStatus');?></td>
-              <td class="text-center"><a class="btn btn-primary" href='/visualizar_relatorio?id=<?php echo $relatorio->__get('relatorioId') ;?>'>Visualizar</a>
-              <?php if($relatorio->__get('tipoStatus') === "Rascunho") {?>
-                <a class="btn btn-warning" href='/editarRelatorios?id=<?php echo $relatorio->__get('relatorioId') ;?>'>Editar</a>
-                <a class="btn btn-danger" href='/excluirRelatorios?id=<?php echo $relatorio->__get('relatorioId') ;?>'>Excluir</a>
+        <?php foreach ($this->getView()->listaRelatorios as $relatorio) { ?>
+          <tr>
+            <td><?php echo $relatorio->__get('relatorioId'); ?></td>
+            <td><?php echo $relatorio->__get('tipoDenuncia'); ?></td>
+            <td><?php echo $relatorio->__get('usuarioNome'); ?></td>
+            <td><?php echo $relatorio->__get('dataCriacaoRelatorio'); ?></td>
+            <td><?php echo $relatorio->__get('tipoStatus'); ?></td>
+            <td><a class="btn btn-primary" href='/visualizar_relatorio?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Visualizar</a>
+              <?php if ($relatorio->__get('tipoStatus') === "Rascunho") { ?>
+                <a class="btn btn-warning" href='/editarRelatorios?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Editar</a>
+                <a class="btn btn-danger" href='/excluirRelatorios?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Excluir</a>
               <?php } ?>
-              </td>
-            </tr>
-        <?php }?> 
+            </td>
+          </tr>
+        <?php } ?>
         <!-- Linhas serão preenchidas via JS -->
       </tbody>
     </table>
