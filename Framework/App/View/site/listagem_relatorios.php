@@ -15,26 +15,34 @@
     </div>
     <div class="table-responsive">
 
-      <table class="table table-striped table-hover align-middle shadow-sm">
+      <table class="table table-striped table-hover align-middle shadow-sm text-center">
         <thead class="table-dark">
           <tr>
-            <th class="text-center">ID do Relatório</th>
-            <th class="text-center">Tipo Denuncia</th>
-            <th class="text-center">Moderador</th>
-            <th class="text-center">Data</th>
-            <th class="text-center">Status</th>
-            <th class="text-center">Ações</th>
+            <th>ID do Relatório</th>
+            <th>Tipo Denuncia</th>
+            <th>Moderador</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Ações</th>
           </tr>
         </thead>
         <tbody id="tabelaRelatorios">
           <?php foreach ($this->getView()->listaRelatorios as $relatorio) { ?>
             <tr>
-              <td class="text-center"><?php echo $relatorio->__get('relatorioId'); ?></td>
-              <td class="text-center"><?php echo $relatorio->__get('tipoDenuncia'); ?></td>
-              <td class="text-center"><?php echo $relatorio->__get('usuarioNome'); ?></td>
-              <td class="text-center"><?php echo $relatorio->__get('dataCriacaoRelatorio'); ?></td>
-              <td class="text-center"><?php echo $relatorio->__get('tipoStatus'); ?></td>
-              <td class="text-center"><a class="btn btn-primary" href='/visualizar_relatorio?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Visualizar</a></td>
+              <td><?php echo $relatorio->__get('relatorioId'); ?></td>
+              <td><?php echo $relatorio->__get('tipoDenuncia'); ?></td>
+              <td><?php echo $relatorio->__get('usuarioNome'); ?></td>
+              <td><?php echo $relatorio->__get('dataCriacaoRelatorio'); ?></td>
+              <td><?php echo $relatorio->__get('tipoStatus'); ?></td>
+              <td>
+                <span class="d-flex flex-row justify-content-evenly align-items-center">
+                  <a class="btn btn-primary" href='/visualizar_relatorio?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Visualizar</a>
+                  <?php if ($_SESSION['moderacaoId'] > 2) { ?>
+                    <a class="btn btn-danger" href='/excluirRelatorios?id=<?php echo $relatorio->__get('relatorioId'); ?>'>Excluir</a>
+                  <?php } ?>
+                </span>
+              </td>
+
             </tr>
           <?php } ?>
 

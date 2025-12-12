@@ -12,8 +12,8 @@
 
             <!-- Tabela de usuários -->
             <div class="table-responsive">
-                <table class="table table-striped table-hover align-middle">
-                    <thead class="table-primary text-center">
+                <table class="table table-striped table-hover align-middle shadow-sm text-center">
+                    <thead class="table-dark">
                         <tr>
                             <th>ID</th>
                             <th>CPF</th>
@@ -22,10 +22,10 @@
                             <th>Telefone</th>
                             <th>Permissão</th>
                             <th>data de Criação</th>
-                            <th class="text-center">Ações</th>
+                            <th>Ações</th>
                         </tr>
                     </thead>
-                    <tbody id="tabelaUsuarios" class="text-center">
+                    <tbody id="tabelaUsuarios">
                         <?php foreach ($this->getView()->listar_usuarios as $user) { ?>
                             <tr>
                                 <td><?php echo $user->__get('userId'); ?></td>
@@ -35,8 +35,13 @@
                                 <td><?php echo $user->__get('telefone'); ?></td>
                                 <td><?php echo $user->__get('tipoModeracao'); ?></td>
                                 <td><?php echo $user->__get('dataCriacao'); ?></td>
-                                
-                                <td><a class="btn btn-outline-primary" href="editar/moderacao?id=<?php echo $user->__get('userId'); ?>">Editar</a>  <a class="btn btn-outline-danger" href="usuario/excluir?id=<?php echo $user->__get('userId'); ?>">Excluir</a></td>
+
+                                <td>
+                                    <span class="d-flex flex-row justify-content-evenly">
+                                        <a class="btn btn-outline-primary me-1" href="editar/moderacao?id=<?php echo $user->__get('userId'); ?>">Editar</a>
+                                        <a class="btn btn-outline-danger" href="usuario/excluir?id=<?php echo $user->__get('userId'); ?>">Excluir</a>
+                                    </span>
+                                </td>
                             </tr>
                         <?php } ?>
                     </tbody>
