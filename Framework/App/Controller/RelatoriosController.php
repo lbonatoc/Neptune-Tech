@@ -25,20 +25,19 @@ class RelatoriosController extends Action
 
           $DenunciaDAO = new DenunciasDAO();
           $Denuncia = $DenunciaDAO->buscarPorId($_POST['denunciaId']);
-          
-          if($_POST['tipoStatus'] == 'Rascunho') {   
-             
+
+          if ($_POST['tipoStatus'] == 'Rascunho') {
+
                $Status = $StatusDAO->buscarPorTipo("Em analise");
                $Denuncia->__set('idStatus', $Status->__get('id'));
 
-               $DenunciaDAO->alterarStatus($Denuncia);     
-               
+               $DenunciaDAO->alterarStatus($Denuncia);
           } elseif ($_POST['tipoStatus'] == 'Finalizada') {
-             
+
                $Status = $StatusDAO->buscarPorTipo("Concluida");
                $Denuncia->__set('idStatus', $Status->__get('id'));
 
-               $DenunciaDAO->alterarStatus($Denuncia);     
+               $DenunciaDAO->alterarStatus($Denuncia);
           }
 
 
@@ -52,6 +51,27 @@ class RelatoriosController extends Action
           $RelatorioDAO->inserir($RelatorioModel);
      }
 
+     public function excluir()
+     {
+          $idRelatorio = $_GET['id'];
+
+          $RelatorioDAO = new RelatoriosDAO();
+          $RelatorioModel = $RelatorioDAO->buscarPorId($idRelatorio);
+
+          $DenunciaDAO = new DenunciasDAO();
+          $Denuncia = $DenunciaDAO->buscarPorId($RelatorioModel->__get('denunciaId'));
+          
+          $StatusDAO = new StatusDAO();
+          $Status = $StatusDAO->buscarPorTipo("Pendente");
+
+          $Denuncia->__set('idStatus', $Status->__get('id'));
+
+          $DenunciaDAO->alterarStatus($Denuncia);
+
+          $RelatorioDAO->excluir($idRelatorio);
+
+          header('Location: /relatorios_user');
+     }
 
      public function editarRelatorios()
      {
@@ -113,7 +133,7 @@ class RelatoriosController extends Action
           $meses = array();
           $tipoStatus = array();
           $totais = array();
-          foreach($dados as $dado) {
+          foreach ($dados as $dado) {
                array_push($meses, $dado->__get('mes'));
                array_push($tipoStatus, $dado->__get('tipoStatus'));
                array_push($totais, $dado->__get('total'));

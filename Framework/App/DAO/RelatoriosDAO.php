@@ -52,9 +52,19 @@ class RelatoriosDAO extends DAO
         }
     }
 
-    public function excluir($obj)
+    public function excluir($id)
     {
-        throw new \Exception('Not implemented');
+        try {
+            $sql = "DELETE FROM Relatorios WHERE relatorioId=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindparam(':id', $id);
+
+            $stmt->execute();
+        } catch (\PDOException $ex) {
+            header('Location: /erroAoExcluirRel');
+            die();
+        }
     }
 
     public function buscarPorId($id)
@@ -151,7 +161,7 @@ class RelatoriosDAO extends DAO
             WHERE relatorioId=:id";
 
             $stmt = $this->getConn()->prepare($sql);
-            
+
             $relatorioId =  $obj->__get('relatorioId');
             $denunciaId = $obj->__get('denunciaId');
             $statusRelId =  $obj->__get('statusRelatorioId');
@@ -234,7 +244,7 @@ class RelatoriosDAO extends DAO
             WHERE s.tipo=:finalizada";
             $stmt = $this->getConn()->prepare($sql);
 
-            $finalizada= 'Finalizada';
+            $finalizada = 'Finalizada';
             $stmt->bindparam(':finalizada', $finalizada);
             $stmt->execute();
 
