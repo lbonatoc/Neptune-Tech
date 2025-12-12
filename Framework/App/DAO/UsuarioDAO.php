@@ -64,21 +64,28 @@ class UsuarioDAO extends DAO
             $sql = "UPDATE Usuario
            SET 
            userId=:id,
-           userName=:name,
+           userName=:nome,
            email=:mail,
            cpf=:cpf,
-           senha=:pswr,
+           senha=:senha,
            telefone=:tel
            WHERE userId=:id";
 
             $stmt = $this->getConn()->prepare($sql);
 
-            $stmt->bindParam(':id', $obj->__get("userId"));
-            $stmt->bindParam(':name', $obj->__get("userName"));
-            $stmt->bindParam(':mail', $obj->__get("email"));
-            $stmt->bindParam(':cpf', $obj->__get("cpf"));
-            $stmt->bindParam(':pswr', $obj->__get("senha"));
-            $stmt->bindParam(':tel', $obj->__get("telefone"));
+            $userId = $obj->__get("userId");
+            $userName = $obj->__get("userName");
+            $email = $obj->__get("email");
+            $cpf = $obj->__get("cpf");
+            $senha = $obj->__get("senha");
+            $tel = $obj->__get("telefone");
+
+            $stmt->bindParam(':id', $userId);
+            $stmt->bindParam(':nome', $userName);
+            $stmt->bindParam(':mail', $email);
+            $stmt->bindParam(':cpf', $cpf);
+            $stmt->bindParam(':senha', $senha);
+            $stmt->bindParam(':tel', $tel);
 
             $stmt->execute();
         } catch (\PDOException $ex) {
