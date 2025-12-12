@@ -22,11 +22,16 @@ class DenunciasController extends Action
             die();
         }
 
+        if(!isset($_POST['anonimato'])) {
+            $DenunciaModel->__set('anonimato', 0);
+        } else {
+            $DenunciaModel->__set('anonimato', 1);
+        }
+
         $DenunciaModel->__set('tipo', $_POST['tipo']);
         $DenunciaModel->__set('descricao', $_POST['descricao']);
         $DenunciaModel->__set('longitude', $_POST['longitude']);
         $DenunciaModel->__set('latitude', $_POST['latitude']);
-        $DenunciaModel->__set('anonimato', $_POST['anonimato']);
         $DenunciaModel->__set('imagem', $_POST['imagem']);
         $DenunciaModel->__set('userId', $_SESSION['userId']);
 
