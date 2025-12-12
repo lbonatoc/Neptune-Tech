@@ -4,9 +4,9 @@
 
     <!-- Conteúdo Principal -->
     <main class="col-md-9 col-lg-10 px-4 py-4">
-        <h2 class="mb-4">Detalhes do Relatório Técnico</h2>
-
+        
         <div id="conteudoRelatorio" class="card shadow-sm p-4">
+            <h2 class="mb-4">Detalhes do Relatório Técnico</h2>
             <div class="row g-3">
                 <!-- ID da denúncia -->
                 <div class="col-md-6">

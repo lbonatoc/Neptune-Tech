@@ -2,8 +2,8 @@
 
 <!-- Conteúdo principal -->
 <main class="container-fluid px-4 py-4">
-    <h2 class="mb-4">Detalhes Denuncia</h2>
     <div class="card shadow-sm p-4">
+        <h2 class="mb-4">Detalhes Denuncia</h2>
         <form action="" method="">
             <div class="row">
                 <div class="col-md-6 mb-3">
