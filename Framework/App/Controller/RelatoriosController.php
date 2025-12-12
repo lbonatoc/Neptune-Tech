@@ -71,46 +71,38 @@ class RelatoriosController extends Action
           $DAO = new DenunciasDAO();
           $dados = $DAO->contarDenunciasPorMes();
 
-          $nomesMeses = [
-               1 => 'janeiro',
-               2 => 'fevereiro',
-               3 => 'marco',
-               4 => 'abril',
-               5 => 'maio',
-               6 => 'junho',
-               7 => 'julho',
-               8 => 'agosto',
-               9 => 'setembro',
-               10 => 'outubro',
-               11 => 'novembro',
-               12 => 'dezembro'
+          $mesPortugues = [
+               1 => 'Janeiro',
+               2 => 'Fevereiro',
+               3 => 'Marco',
+               4 => 'Abril',
+               5 => 'Maio',
+               6 => 'Junho',
+               7 => 'Julho',
+               8 => 'Agosto',
+               9 => 'Setembro',
+               10 => 'Outubro',
+               11 => 'Novembro',
+               12 => 'Dezembro'
           ];
 
-          $dadosFinais = [];
-
-          foreach ($dados as $relatorio) {
-
-               $mesNumero = $relatorio->__get("mes");
-               $statusId = $relatorio->__get("statusId");
-               $total = $relatorio->__get("total");
-
-               $nomeMes = $nomesMeses[$mesNumero];
-
-               // Se o mês ainda não existir no array, inicializa com zeros
-               if (!isset($dadosFinais[$nomeMes])) {
-                    $dadosFinais[$nomeMes] = [
-                         1 => 0, // pendente
-                         2 => 0, // em análise
-                         3 => 0  // finalizada
-                    ];
-               }
-
-               // Agora sim: preenche SOMENTE o status correto
-               $dadosFinais[$nomeMes][$statusId] = $total;
+          // Altera o mês para português
+          foreach ($dados as $dado) {
+               $dado->__set('mes', $mesPortugues[$dado->__get('mes')]);
           }
 
-          // Enviar JSON limpo para o JS
-          $this->getView()->dadosMes = json_encode($dadosFinais);
+          $meses = array();
+          $tipoStatus = array();
+          $totais = array();
+          foreach($dados as $dado) {
+               array_push($meses, $dado->__get('mes'));
+               array_push($tipoStatus, $dado->__get('tipoStatus'));
+               array_push($totais, $dado->__get('total'));
+          }
+          $this->getView()->listaMeses = $meses;
+          $this->getView()->listaTipoStatus = $tipoStatus;
+          $this->getView()->listaTotais = $totais;
+          $this->getView()->dados = $dados;
           $this->render("/../site/relatorios", "site");
      }
 
