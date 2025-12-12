@@ -101,8 +101,3 @@ VALUES
 (6, 6, 1, 'Rede ilegal removida da área de preservação.', 'Relatório concluído.'),
 (7, 4, 2, 'Denúncia arquivada devido à falta de evidências.', 'Caso encerrado.');
 
-select * from usuario;
-select * from denuncias;
-select * from relatorios;
-select * from Moderacao;
-select * from `Status` order by id asc;
