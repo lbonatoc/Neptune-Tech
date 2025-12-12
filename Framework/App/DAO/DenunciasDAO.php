@@ -95,6 +95,27 @@ class DenunciasDAO extends DAO
             die();
         }
     }
+    public function alterarStatus($obj)
+    {
+        try {
+            $sql = "UPDATE Denuncias set idStatus=:sts where denunciaId=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            
+            $id = $obj->__get('denunciaId');
+            $sts = $obj->__get('idStatus');
+
+            $stmt->bindparam(':sts', $sts);
+            $stmt->bindparam(':id', $id);
+
+            $stmt->execute();
+        } catch (\PDOException $ex) {
+            var_dump($ex);
+            die();
+            header("Location: /erroAlterar");
+            
+        }
+    }
 
     public function contarDenunciasPorMes()
     {
