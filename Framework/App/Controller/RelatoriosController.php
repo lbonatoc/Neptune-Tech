@@ -23,6 +23,25 @@ class RelatoriosController extends Action
 
           $id = $Status->__get('id'); // Salvamos o Id do tipo de status e não o nome do tipo
 
+          $DenunciaDAO = new DenunciasDAO();
+          $Denuncia = $DenunciaDAO->buscarPorId($_POST['denunciaId']);
+          
+          if($_POST['tipoStatus'] == 'Rascunho') {   
+             
+               $Status = $StatusDAO->buscarPorTipo("Em analise");
+               $Denuncia->__set('idStatus', $Status->__get('id'));
+
+               $DenunciaDAO->alterarStatus($Denuncia);     
+               
+          } elseif ($_POST['tipoStatus'] == 'Finalizada') {
+             
+               $Status = $StatusDAO->buscarPorTipo("Concluida");
+               $Denuncia->__set('idStatus', $Status->__get('id'));
+
+               $DenunciaDAO->alterarStatus($Denuncia);     
+          }
+
+
           $RelatorioModel->__set('denunciaId', $_POST['denunciaId']);
           $RelatorioModel->__set('statusRelatorioId', $id);
           $RelatorioModel->__set('usuarioId', $_POST['usuarioId']);
