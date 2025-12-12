@@ -67,6 +67,8 @@ CREATE TABLE IF NOT EXISTS Relatorios (
     foreign key (statusRelatorioId) references `Status`(id)
 );
 
+
+
 insert into Usuario values(1, "Joao", "Joao@email.com", "22333232332", "123", "19997833044", now(), 1);
 insert into Usuario values(2, "Moderador", "Moderador@email.com", "22334232332", "123", "19997833045", now(), 2);
 select * from usuario;
