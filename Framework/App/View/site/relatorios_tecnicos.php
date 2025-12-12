@@ -6,6 +6,9 @@
     <div class="d-flex align-items-center">
       <h2 class="mb-2">Relatórios Tecnicos</h2>
     </div>
+    <?php if (isset($this->getView()->erro)) { ?>
+      <div class="alert alert-danger mt-2" role="alert">Já existe um relatório para esta denuncia</div>
+    <?php  } ?>
     <div class="row g-3">
       <!-- ID da denúncia -->
       <div class="col-md-6">
@@ -60,5 +63,6 @@
     <div class="text-end mt-4">
       <button id="btnSalvarRelatorio" type="submit" class="btn btn-success">Salvar Relatório</button>
     </div>
+
   </form>
 </main>

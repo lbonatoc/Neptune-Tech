@@ -91,9 +91,14 @@
                                 <td>
                                     <a class="btn btn-sm btn-outline-info me-1" href='/detalhes_denuncias?id=<?php echo $denuncia->__get('denunciaId'); ?>'>Detalhes<i
                                             class="bi bi-eye"></i></a>
-                                    <a class="btn btn-sm btn-outline-warning" href="/editar_denuncia?id=<?php echo $denuncia->__get('denunciaId') ?>">Editar</a>
-                                    <a class="btn btn-sm btn-outline-danger" href="/denuncia/excluir?id=<?php echo $denuncia->__get('denunciaId'); ?>">Excluir<i
-                                            class="bi bi-trash"></i></a>
+                                    <?php if ($denuncia->__get('status') != "Concluida") { ?>
+                                        <a class="btn btn-sm btn-outline-warning" href="/editar_denuncias?id=<?php echo $denuncia->__get('denunciaId') ?>">Editar</a>
+                                        <a class="btn btn-sm btn-outline-danger" href="/denuncia/excluir?id=<?php echo $denuncia->__get('denunciaId'); ?>">Excluir<i
+                                        <?php  } elseif ($denuncia->__get('status') == "Concluida") { ?>
+                                            <a class="btn btn-sm btn-outline-primary" href="/visualizar_relatorio_denuncia?id=<?php echo $denuncia->__get('denunciaId'); ?>">Relatório<i
+                                        
+                                    <?php } ?>
+                                            
                                 </td>
                             </tr>
                         <?php } ?>
