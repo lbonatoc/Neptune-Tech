@@ -93,6 +93,22 @@ class SiteController extends Action
         
         $this->render('configuracoes', 'site');
     }
+    public function erro404() 
+    {
+        $this->render('404', '');
+    }
+    
+    public function erro401() 
+    {
+        
+        $this->render('401', '');
+    }
+    
+    public function erro500() 
+    {
+        
+        $this->render('500', '');
+    }
 
     public function contato()
     {

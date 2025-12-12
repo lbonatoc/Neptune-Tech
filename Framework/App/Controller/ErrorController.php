@@ -16,7 +16,16 @@
         
         
         public function error404(){             
-            echo "Página não encontrada!";
+            header('/../site/404');
+            die();
+        }        
+        public function error401(){             
+            header('/../site/401');
+            die();
+        }        
+        public function error500(){             
+            header('/../site/500');
+            die();
         }        
 
         
