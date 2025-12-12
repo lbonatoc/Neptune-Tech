@@ -37,6 +37,31 @@ class LoginController extends Action {
 
     }
 
+    public function recuperarSenha() {
+        $email = $_POST['email'];
+        $senha = $_POST['novaSenha'];
+        $confirmarSenha = $_POST['confirmarNovaSenha'];
+        $UsuarioDAO = new UsuarioDAO();
+        $Usuario = $UsuarioDAO->buscarPorEmail($email);
+
+        if(!$Usuario) {
+            $this->getView()->erro = "Email não cadastrado"; 
+            $this->render('/../site/recuperar_senha', '');
+            die();
+        }elseif ($senha != $confirmarSenha ) {
+            $this->getView()->erroSenha = "Senhas não coincidem"; 
+            $this->render('/../site/recuperar_senha', '');
+            die();
+        }
+
+        $Usuario->__set("senha", $senha);
+
+        $UsuarioDAO->alterar($Usuario);
+
+        header("Location: / ");
+        
+    }
+
     public function logout() {
         session_destroy();
         header('Location: /');
