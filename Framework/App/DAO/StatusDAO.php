@@ -8,9 +8,15 @@ use FW\DB\Connection;
 
 class StatusDAO extends DAO
 {
-    public function inserir($obj) {}
+    public function inserir($obj) {
+        header("Location: /error401");
+        die();
+    }
 
-    public function excluir($obj) {}
+    public function excluir($obj) {
+        header("Location: /error401");
+        die();
+    }
     public function buscarPorTipo($tipo) {
         try {
             $sql = "SELECT * FROM `Status` WHERE tipo=:tipo";
@@ -29,7 +35,7 @@ class StatusDAO extends DAO
 
             return false;
         } catch (\PDOException $ex) {
-            header("Location: /erroAoBuscarPorId");
+            header("Location: /error500");
             die();
         }
     }
@@ -53,14 +59,15 @@ class StatusDAO extends DAO
 
             return false;
         } catch (\PDOException $ex) {
-            header("Location: /erroAoBuscarPorId");
+            header("Location: /error500");
             die();
         }
     }
 
     public function alterar($obj)
     {
-        throw new \Exception('Not implemented');
+         header("Location: /error401");
+        die();
     }
 
     public function listar()
@@ -86,7 +93,7 @@ class StatusDAO extends DAO
             return $listaStatus;
         } catch (\PDOException $ex) {
 
-            header('Location: /erroAoListarStatus');
+            header('Location: /error500');
             die();
         }
     }

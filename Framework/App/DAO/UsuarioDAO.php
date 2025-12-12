@@ -37,7 +37,7 @@ class UsuarioDAO extends DAO
             header('Location: /');  // Aqui ele funciona
 
         } catch (\PDOException $ex) {
-            header('Location: /errorInserção');
+            header('Location: /error500');
             die();
         }
     }
@@ -53,7 +53,7 @@ class UsuarioDAO extends DAO
             $stmt->bindParam(':id', $id);
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header('Location: /error502');
+            header('Location: /error500');
             die();
         }
     }
@@ -89,7 +89,7 @@ class UsuarioDAO extends DAO
 
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header('Location: /error101');
+            header('Location: /error500');
             die();
         }
     }
@@ -110,7 +110,7 @@ class UsuarioDAO extends DAO
 
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header('Location: /error101');
+            header('Location: /error500');
             die();
         }
     }
@@ -140,7 +140,7 @@ class UsuarioDAO extends DAO
                 return null;
             }
         } catch (\PDOException $ex) {
-            header('Location: /error101');
+            header('Location: /error500');
             die();
         }
     }
@@ -176,7 +176,7 @@ class UsuarioDAO extends DAO
 
             return $listaUsuarios;
         } catch (\PDOException $ex) {
-            header('Location: /error103');
+            header('Location: /error500');
             die();
         }
     }
@@ -214,7 +214,7 @@ class UsuarioDAO extends DAO
 
             return $user;
         } catch (\PDOException $ex) {
-            header('Location: /erroEmail');
+            header('Location: /error500');
             die();
         }
     }

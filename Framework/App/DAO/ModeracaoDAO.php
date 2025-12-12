@@ -8,11 +8,16 @@ use FW\DB\Connection;
 
 class ModeracaoDAO extends DAO
 {
-    public function inserir($obj) {}
+    public function inserir($obj)
+    {
+        header('Location: /error401');
+        die();
+    }
 
     public function excluir($obj) {}
-    
-    public function buscarPorTipo($tipo) {
+
+    public function buscarPorTipo($tipo)
+    {
         try {
             $sql = "SELECT * FROM Moderacao WHERE tipo=:tipo";
             $stmt = $this->getConn()->prepare($sql);
@@ -30,7 +35,7 @@ class ModeracaoDAO extends DAO
 
             return false;
         } catch (\PDOException $ex) {
-            header("Location: /erroAoBuscarPorId");
+            header("Location: /error500");
             die();
         }
     }
@@ -54,14 +59,15 @@ class ModeracaoDAO extends DAO
 
             return false;
         } catch (\PDOException $ex) {
-            header("Location: /erroAoBuscarPorId");
+            header("Location: /error500");
             die();
         }
     }
 
     public function alterar($obj)
     {
-        throw new \Exception('Not implemented');
+        header('Location: /error401');
+        die();
     }
 
     public function listar()
@@ -87,9 +93,8 @@ class ModeracaoDAO extends DAO
             return $listaModeracao;
         } catch (\PDOException $ex) {
 
-            header('Location: /erroAoListarMOderacao');
+            header('Location: /error500');
             die();
         }
     }
 }
-

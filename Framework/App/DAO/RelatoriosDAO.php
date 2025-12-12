@@ -47,7 +47,7 @@ class RelatoriosDAO extends DAO
             header('Location: /listagem_relatorios');
         } catch (\PDOException $ex) {
 
-            header("Location: /erroAoInserirRelatorio");
+            header("Location: /error500");
             die();
         }
     }
@@ -62,7 +62,7 @@ class RelatoriosDAO extends DAO
 
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header('Location: /erroAoExcluirRel');
+            header('Location: /error500');
             die();
         }
     }
@@ -103,7 +103,7 @@ class RelatoriosDAO extends DAO
 
             return false;
         } catch (\PDOException $ex) {
-            header('Location: /ErroAoBuscarPorIdRelatorio');
+            header('Location: /error500');
             die();
         }
     }
@@ -144,7 +144,7 @@ class RelatoriosDAO extends DAO
 
             return $listaRelatorios;
         } catch (\PDOException $ex) {
-            header('Location: /ErroAoBuscarPorIdUsuario');
+            header('Location: /error500');
             die();
         }
     }
@@ -152,7 +152,7 @@ class RelatoriosDAO extends DAO
     public function alterar($obj)
     {
         try {
-            $sql = "UPDATE Relatorios SET denunciaId=:denunciaId, 
+            $sql = "UPDATE Relatorios SET denunciaId=:denunciaId,
                 statusRelatorioId=:statusRelatorioId,
                 usuarioId=:usuarioId,
                 resumo=:resumo,
@@ -183,7 +183,7 @@ class RelatoriosDAO extends DAO
         } catch (\PDOException $ex) {
             var_dump($ex);
             die();
-            header("Location: /erroAlterarRelatorio");
+            header("Location: /error500");
             die();
         }
     }
@@ -225,7 +225,7 @@ class RelatoriosDAO extends DAO
 
             return $listaRelatorios;
         } catch (\PDOException $ex) {
-            header('Location: /ErroAoListarPorUsuario');
+            header('Location: /error500');
             die();
         }
     }
@@ -267,7 +267,7 @@ class RelatoriosDAO extends DAO
 
             return $listaRelatorios;
         } catch (\PDOException $ex) {
-            header('Location: /ErroListarPorFinalizadas');
+            header('Location: /error500');
             die();
         }
     }

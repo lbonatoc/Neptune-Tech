@@ -8,19 +8,7 @@ use App\Model\RelatoriosModel;
 
 class DenunciasDAO extends DAO
 {
-    private $denunciaID;
-    private $tipo;
-    private $descricao;
-    private $longitude;
-    private $latitude;
-    private $anonimato;
-    private $imagem;  // não sei se vai funcionar 
-    private $dataDenuncia;
-
-    // Foreign Key
-    private $userId;
-
-
+    
     public function inserir($obj)
     {
         try {
@@ -50,7 +38,7 @@ class DenunciasDAO extends DAO
 
             header('Location: /denuncias_user');
         } catch (\PDOException $ex) {
-            header('Location: /error100');
+            header('Location: /error500');
             die();
         }
     }
@@ -64,7 +52,8 @@ class DenunciasDAO extends DAO
             $stmt->bindparam(':id', $id);
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header("Location: /erroExcluir");
+            header("Location: /error500");
+            die();
         }
     }
 
@@ -90,8 +79,7 @@ class DenunciasDAO extends DAO
 
             $stmt->execute();
         } catch (\PDOException $ex) {
-            header("Location: /erroAlterar");
-            var_dump($ex);
+            header("Location: /error500");
             die();
         }
     }
@@ -110,10 +98,8 @@ class DenunciasDAO extends DAO
 
             $stmt->execute();
         } catch (\PDOException $ex) {
-            var_dump($ex);
-            die();
-            header("Location: /erroAlterar");
-            
+            header("Location: /error500");
+            die();            
         }
     }
 
@@ -148,7 +134,7 @@ class DenunciasDAO extends DAO
 
             return $lista;
         } catch (\PDOException $ex) {
-            header("Location: /erroAoContarDenuncias");
+            header("Location: /error500");
             die();
         }
     }
@@ -202,7 +188,7 @@ class DenunciasDAO extends DAO
 
             return null;
         } catch (\PDOException $ex) {
-            header('Location: /erroBuscarId');
+            header('Location: /error500');
             die();
         }
     }
@@ -252,7 +238,7 @@ class DenunciasDAO extends DAO
 
             return $listaDenuncias;
         } catch (\PDOException $ex) {
-            header('Location: /erroListarDenuncias');
+            header('Location: /error500');
             die();
         }
     }
@@ -305,7 +291,7 @@ class DenunciasDAO extends DAO
 
             return $listaDenuncias;
         } catch (\PDOException $ex) {
-            header('Location: /erroListarDenuncias');
+            header('Location: /error500');
             die();
         }
     }
