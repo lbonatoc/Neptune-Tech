@@ -25,6 +25,7 @@
 
 
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/index.js"></script>
+<script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/menu.js"></script>
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/cadastro.js"></script>
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/denuncias_user.js"></script>
 <script src="<?= $_ENV['BASE_URL']; ?>resources/site/js/recuperar_senha.js"></script>
