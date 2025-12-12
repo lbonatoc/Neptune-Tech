@@ -22,11 +22,11 @@
                     <div class="row justify-content-center">
                         <div class="col-lg-6">
                             <div class="text-center mt-4">
-                                <img class="mb-4 img-error" src="assets/img/error-404-monochrome.svg" />
+                                <img class="mb-4 img-error" src="<?= $_ENV['BASE_URL']; ?>resourses/site/assets/img/error-404-monochrome.svg" />
                                 <p class="lead">Esta url não foi encontrada.</p>
-                                <a href="/pagina_inicial">
+                                <a href="" onclick="history.back()">
                                     <i class="fas fa-arrow-left me-1"></i>
-                                    Return para a página inicial
+                                    Retornar para a página
                                 </a>
                             </div>
                         </div>
