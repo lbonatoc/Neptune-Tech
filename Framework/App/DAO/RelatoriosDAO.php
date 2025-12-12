@@ -148,6 +148,47 @@ class RelatoriosDAO extends DAO
             die();
         }
     }
+    public function buscarPorDenunciaId($id)
+    {
+        try {
+            $sql = "SELECT r.*,
+            u.userName AS usuarioNome,
+            s.tipo AS tipoStatus,
+            d.tipo AS tipoDenuncia
+            FROM Relatorios r 
+            JOIN Usuario u ON u.userId = r.usuarioId
+            JOIN `Status` s ON s.id = r.statusRelatorioId 
+            JOIN Denuncias d ON d.denunciaId = r.denunciaId
+            WHERE r.denunciaId=:id";
+            $stmt = $this->getConn()->prepare($sql);
+
+            $stmt->bindparam(':id', $id);
+            $stmt->execute();
+
+            $resultado = $stmt->fetch(\PDO::FETCH_ASSOC);
+            if (!$resultado) {
+                return false;
+            }
+            $RelatorioModel = new RelatoriosModel();
+            $RelatorioModel->__set('relatorioId', $resultado['relatorioId']);
+            $RelatorioModel->__set('denunciaId', $resultado['denunciaId']);
+            $RelatorioModel->__set('statusRelatorioId', $resultado['statusRelatorioId']);
+            $RelatorioModel->__set('usuarioId', $resultado['usuarioId']);
+            $RelatorioModel->__set('resumo', $resultado['resumo']);
+            $RelatorioModel->__set('observacoes', $resultado['observacoes']);
+            $RelatorioModel->__set('arquivos', $resultado['arquivos']);
+            $RelatorioModel->__set('dataCriacaoRelatorio', $resultado['dataCriacaoRelatorio']);
+            $RelatorioModel->__set('usuarioNome', $resultado['usuarioNome']);
+            $RelatorioModel->__set('tipoStatus', $resultado['tipoStatus']);
+            $RelatorioModel->__set('tipoDenuncia', $resultado['tipoDenuncia']);
+
+            return $RelatorioModel;
+            
+        } catch (\PDOException $ex) {
+            header('Location: /error500');
+            die();
+        }
+    }
 
     public function alterar($obj)
     {
