@@ -6,6 +6,7 @@ use App\DAO\DenunciasDAO;
 use App\Model\RelatoriosModel;
 use App\DAO\RelatoriosDAO;
 use App\DAO\StatusDAO;
+use App\DAO\UsuarioDAO;
 use FW\Controller\Action;
 
 class RelatoriosController extends Action
@@ -26,6 +27,15 @@ class RelatoriosController extends Action
           $DenunciaDAO = new DenunciasDAO();
           $Denuncia = $DenunciaDAO->buscarPorId($_POST['denunciaId']);
 
+
+          $relatorio = $RelatorioDAO->buscarPorDenunciaId($_POST['denunciaId']);
+
+          if ($relatorio) {
+               $this->getView()->erro = "Já existe um relatório para esta denuncia";
+               $this->render('/../site/relatorios_tecnicos', 'site');
+               die();
+          }
+
           if ($_POST['tipoStatus'] == 'Rascunho') {
 
                $Status = $StatusDAO->buscarPorTipo("Em analise");
@@ -40,14 +50,12 @@ class RelatoriosController extends Action
                $DenunciaDAO->alterarStatus($Denuncia);
           }
 
-
           $RelatorioModel->__set('denunciaId', $_POST['denunciaId']);
           $RelatorioModel->__set('statusRelatorioId', $id);
           $RelatorioModel->__set('usuarioId', $_POST['usuarioId']);
           $RelatorioModel->__set('resumo', $_POST['resumo']);
           $RelatorioModel->__set('observacoes', $_POST['observacoes']);
           $RelatorioModel->__set('arquivos', $_POST['arquivos']);
-
           $RelatorioDAO->inserir($RelatorioModel);
      }
 
@@ -60,7 +68,7 @@ class RelatoriosController extends Action
 
           $DenunciaDAO = new DenunciasDAO();
           $Denuncia = $DenunciaDAO->buscarPorId($RelatorioModel->__get('denunciaId'));
-          
+
           $StatusDAO = new StatusDAO();
           $Status = $StatusDAO->buscarPorTipo("Pendente");
 
@@ -166,6 +174,16 @@ class RelatoriosController extends Action
           $this->render('/../site/detalhes_relatorios', 'site');
      }
 
+     public function relatorioDenuncia()
+     {
+          $id = $_GET['id'];
+          
+          $RelatorioDAO = new RelatoriosDAO();
+          $Relatorio = $RelatorioDAO->buscarPorDenunciaId($id);
+
+          $this->getView()->Relatorio = $Relatorio;
+          $this->render('/../site/detalhes_relatorios', 'site');
+     }
      public function listar()
      {
           $RelatorioDAO = new RelatoriosDAO();
