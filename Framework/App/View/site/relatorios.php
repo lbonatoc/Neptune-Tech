@@ -6,13 +6,13 @@
   <div class="mb-3">
     <label for="filtroMes" class="form-label">Selecionar Mês:</label>
     <select class="form-select w-auto" id="filtroMes">
+      
       <option value="janeiro">Janeiro</option>
       <option value="fevereiro">Fevereiro</option>
-      <option value="marco">Março</option>
+      <option value="marco">Março</option>      
       <!-- adicione mais meses se quiser -->
     </select>
   </div>
-
   <!-- Gráfico de barras -->
   <div class="card shadow-sm mb-4">
     <div class="card-body">
