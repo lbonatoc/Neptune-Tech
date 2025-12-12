@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS Relatorios (
 
 insert into Usuario values(1, "Joao", "Joao@email.com", "22333232332", "123", "19997833044", now(), 1);
 insert into Usuario values(2, "Moderador", "Moderador@email.com", "22334232332", "123", "19997833045", now(), 2);
+insert into Usuario values(8, "adm", "adm@email.com", "11111111111", "123", "19997832345", now(), 3);
 select * from usuario;
 select * from denuncias;
 select * from relatorios;
