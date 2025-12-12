@@ -44,7 +44,7 @@
             </div>
 
             <div class="form-check form-switch mb-4">
-                <input class="form-check-input" type="checkbox" id="anonimato" name="anonimato" />
+                <input class="form-check-input" type="checkbox" id="anonimato" name="anonimato" value="1" />
                 <label class="form-check-label" for="anonimato">Desejo manter anonimato</label>
             </div>
 
