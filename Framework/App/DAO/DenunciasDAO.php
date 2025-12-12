@@ -99,12 +99,12 @@ class DenunciasDAO extends DAO
     public function contarDenunciasPorMes()
     {
         try {
-            $sql = "SELECT 
-            MONTH(dataDenuncia) AS mes,
-            idStatus,
+            $sql = "SELECT MONTH(d.dataDenuncia) AS mes,
+            s.tipo AS tipoStatus,
             COUNT(*) AS total
-            FROM Denuncias
-            GROUP BY MONTH(dataDenuncia), idStatus
+            FROM Denuncias d
+            JOIN `Status` s ON s.id = d.idStatus
+            GROUP BY MONTH(d.dataDenuncia), s.tipo
             ORDER BY mes;
             ";
 
@@ -119,7 +119,7 @@ class DenunciasDAO extends DAO
                 $relatorio = new RelatoriosModel();
 
                 $relatorio->__set('mes', $linha['mes']);
-                $relatorio->__set('statusId', $linha['idStatus']);
+                $relatorio->__set('tipoStatus', $linha['tipoStatus']);
                 $relatorio->__set('total', $linha['total']);
 
                 array_push($lista, $relatorio);
