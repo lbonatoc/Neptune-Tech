@@ -1,3 +1,8 @@
 .env 
-.ftpquota 
-.info.php
+.env.*
+!.env.example
+/.ftpquota 
+
+*.log
+Thumbs.db
+.DS_Store
